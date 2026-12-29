@@ -9,7 +9,7 @@ function FileArt(){
   return <img src="/upload.svg" alt="" width="166" height="103" draggable={false}/>;
 }
 
-export function CasePanel({add,importButton,toggle,query,setQuery,reset,lookup,busy,setBusy,ready,policies,go,notify,answer,file,setFile}){
+export function CasePanel({query,setQuery,reset,lookup,busy,setBusy,ready,policies,go,notify,answer,file,setFile}){
   const input=useRef();
   const [drag,setDrag]=useState(false);
 
@@ -60,16 +60,6 @@ export function CasePanel({add,importButton,toggle,query,setQuery,reset,lookup,b
     {answer?.cleanedText&&<details className="fold"><summary>Original case text <ChevronDown size={15}/></summary>
       <p className="mt-3 whitespace-pre-wrap">{query}</p></details>}</>;
   const search=<button type="button" className="primary" disabled={disabled||!hasLibrary||!query.trim()} onClick={submit}>Find policy <ArrowRight size={17}/></button>;
-  if(!hasLibrary)return <section className="upload-card"
-    onDragOver={e=>{e.preventDefault();if(!disabled)setDrag(true)}}
-    onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget))setDrag(false)}}
-    onDrop={e=>{e.preventDefault();setDrag(false);if(!disabled)add([...e.dataTransfer.files])}}>
-    <div className={"dropzone "+(drag?"dragging":"")}><FileArt/><h2>Drop policy files here</h2>
-      <p className="formats">{query?"Case received. Add policies to match it.":"Documents are processed for this session only."}</p>
-      {importButton}
-    </div>
-    <button className="write-link" disabled={disabled} onClick={toggle}>Try sample policies <ArrowRight size={16}/></button>
-  </section>;
   return <section aria-label="Case input" className={"case-panel "+(drag?"dragging":"")}
     onDragOver={e=>{e.preventDefault();if(!disabled)setDrag(true)}}
     onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget))setDrag(false)}}

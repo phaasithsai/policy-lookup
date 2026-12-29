@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import {Welcome} from "./welcome";
 import {CasePanel,Result} from "./case-panel";
 import {Search, Library, Puzzle, Upload, ArrowUpRight, LockKeyhole, Bookmark, Download, TextSearch, ArrowRight, Trash2, ScanSearch} from "lucide-react";
 
@@ -143,12 +144,13 @@ export default function PolicyLookup(){
       if(count){setLibrary(nextRows);setDocs(nextDocs);setTraining(isTraining)}
       setFilter("");setActive(null);
       notify(details.join(" "));
+      if(count)return nextRows;
     }catch(e){notify(e.message)}finally{setBusy(false)}
   }
-  async function lookup(text){
+  async function lookup(text,rows=policies){
     reset();if(page==="Library")setFile(null);setQuery(text);go("Lookup");setBusy(true);
     try{
-      const res=await fetch("/api/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,policies})});
+      const res=await fetch("/api/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,policies:rows})});
       const data=await res.json();
       if(!res.ok)throw Error(data.error);
       setAnswer(data);
@@ -157,20 +159,26 @@ export default function PolicyLookup(){
   async function copy(value){
     try{await navigator.clipboard.writeText(value);setCopied(true)}catch{notify("Clipboard unavailable. Select the text to copy it.")}
   }
+  const welcome=page==="Lookup"&&!policies.length;
+  async function runExample(text){
+    const rows=await add(sample,true);
+    if(rows?.length)await lookup(text,rows);
+  }
+  useEffect(()=>{window.scrollTo(0,0)},[page,welcome]);
   const importButton=<button className="primary" disabled={!ready||busy} onClick={()=>upload.current.click()}><Upload size={16}/>Import policies</button>;
-  return <div className="min-h-screen" data-case-ready={ready?"yes":undefined}>
+  return <div className={welcome?"min-h-screen home-screen":"min-h-screen"} data-case-ready={ready?"yes":undefined}>
     <header className="topbar"><div className="bar-inner">
       <div className="brand"><img src="/policy-lookup.svg" width="40" height="40" alt=""/>Policy Lookup</div>
       <nav>{sections.map(([name,Icon])=><button key={name} disabled={busy} aria-current={page===name?"page":undefined} onClick={()=>{go(name);notify("")}}><Icon size={17}/>{name}</button>)}</nav>
       <div className="local"><LockKeyhole size={14}/>Session only</div>
     </div></header>
-    <main className={page==="Lookup"?(policies.length?"lookup-main workspace":"lookup-main"):"library-main"}>
+    <main className={page==="Lookup"?(policies.length?"lookup-main workspace":"home-main"):"library-main"}>
       <input hidden ref={upload} type="file" multiple accept=".csv,.tsv,.json,.docx,.xlsx,.pdf,.txt,.md" onChange={e=>{add([...e.target.files]);e.target.value=""}}/>
-      {page==="Lookup"?<div className="intro">
+      {welcome?null:page==="Lookup"?<div className="intro">
         <h1>Find a policy</h1>
-        {policies.length?<button className="library-note" onClick={()=>go("Library")} disabled={busy}>
+        <button className="library-note" onClick={()=>go("Library")} disabled={busy}>
           <Library size={15}/>{policies.length} {training?"sample ":""}policies<ArrowUpRight size={14}/>
-        </button>:<p>Start by adding your policies.</p>}
+        </button>
       </div>:<header className="flex flex-wrap items-center justify-between gap-5 mb-6">
         <div><h1>{page}</h1>{page==="Library"&&<p className="muted mt-2">Uploads clear on refresh.</p>}</div>
         {page==="Library"&&importButton}
@@ -180,9 +188,10 @@ export default function PolicyLookup(){
         <span className="muted">{docs.length} documents · {policies.length} policies</span>
         {!docs.length&&<button className="text-sm text-[#5642ca]" onClick={toggle} disabled={!ready||busy}>Try sample policies <ArrowRight size={15}/></button>}
       </div>}
-      {page==="Lookup"&&<>
-        <div className={policies.length?"work-grid":undefined}>
-          <CasePanel key={incoming} {...{add,importButton,toggle,query,setQuery,reset,lookup,busy,setBusy,ready,policies,go,notify,answer,file,setFile}}/>
+      {welcome&&<Welcome {...{add,importButton,toggle,query,runExample}} disabled={!ready||busy}/>}
+      {!welcome&&page==="Lookup"&&<>
+        <div className="work-grid">
+          <CasePanel key={incoming} {...{query,setQuery,reset,lookup,busy,setBusy,ready,policies,go,notify,answer,file,setFile}}/>
           {answer&&<div aria-live="polite" ref={resultPanel} className="result-panel">
             <Result {...{answer,copy,copied}}/>
           </div>}
