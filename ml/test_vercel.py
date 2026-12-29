@@ -7,10 +7,18 @@ class DeploymentRoutes(TestCase):
     def test_flat_requirements(self):
         root = Path(__file__).resolve().parents[1]
         packages = (root / 'requirements.txt').read_text(encoding='ascii').splitlines()
-        self.assertEqual(packages, (root / 'ml/requirements.txt').read_text().splitlines())
+        local = (root / 'ml/requirements.txt').read_text().splitlines()
+        self.assertEqual(packages, [line for line in local if not line.startswith(('scikit-learn','waitress'))])
         self.assertTrue(packages)
         for package in packages:
             self.assertRegex(package, r'^[a-zA-Z0-9][a-zA-Z0-9_.-]*==[0-9][a-zA-Z0-9_.-]*$')
+
+    def test_runtime_does_not_load_training_libraries(self):
+        import subprocess
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, '-B', '-c',
+            "import sys, api.policy; assert not {'numpy','scipy','sklearn'} & set(sys.modules)"],
+            cwd=root, check=True)
 
     def test_vercel(self):
         root=Path(__file__).resolve().parents[1]

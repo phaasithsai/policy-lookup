@@ -1,6 +1,6 @@
 """Choose on the development set only. Never read the final evaluation here."""
 import csv
-from ranking import train, classify, OTHER
+from fit_ranking import train, classify, OTHER
 from train_intent import ROOT
 from threadpoolctl import threadpool_limits
 

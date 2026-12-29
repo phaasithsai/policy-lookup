@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from urllib.parse import parse_qs
 
+os.environ["POLICY_COMPACT"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ml"))

@@ -3,11 +3,14 @@ import json
 import math
 import re
 from collections import Counter
-from ranking import KNOWN, topic_for
+from ranking import COMPACT, KNOWN, topic_for
 from normalization import normalize_query, clean_case
 
-from sklearn.feature_extraction.text import TfidfVectorizer, ENGLISH_STOP_WORDS
-from train_intent import ROOT, clean, features
+if COMPACT:
+    from lightweight import ENGLISH_STOP_WORDS, corpus, vector, dot
+else:
+    from sklearn.feature_extraction.text import TfidfVectorizer, ENGLISH_STOP_WORDS
+from intent_features import ROOT, clean, features
 
 MODEL = json.loads((ROOT / 'app/js/intent-weights.js').read_text(encoding='utf8')
                    .split('const IntentWeights = ', 1)[1].split(';\n', 1)[0])
@@ -60,15 +63,18 @@ def record(p):
 
 def index(documents):
     vocab = {w for doc in documents for w in words(doc)}
-    models = []
-    for options in [dict(ngram_range=(1, 2), stop_words='english'),
-                    dict(analyzer='char_wb', ngram_range=(3, 5))]:
-        vectorizer = TfidfVectorizer(sublinear_tf=True, **options)
-        try:
-            models.append((vectorizer, vectorizer.fit_transform(documents)))
-        except ValueError:
-            continue
-    return vocab, models
+    if COMPACT:
+        return vocab, [(kind, *corpus(documents,kind)) for kind in ('word','char')]
+    else:
+        models = []
+        for options in [dict(ngram_range=(1, 2), stop_words='english'),
+                        dict(analyzer='char_wb', ngram_range=(3, 5))]:
+            vectorizer = TfidfVectorizer(sublinear_tf=True, **options)
+            try:
+                models.append((vectorizer, vectorizer.fit_transform(documents)))
+            except ValueError:
+                continue
+        return vocab, models
 
 
 def correction(word, vocab):
@@ -143,10 +149,16 @@ def match_cleaned(text, policies):
     if not useful & vocab and topic not in titles:
         return dict(status='none', results=[], corrections=changes)
     scores = [0.] * len(rows)
-    for vec, matrix in models:
-        weight = .65 if vec.analyzer == 'word' else .35
-        similarity = (matrix @ vec.transform([query]).T).toarray().ravel()
-        scores = [s + weight * float(v) for s, v in zip(scores, similarity)]
+    if COMPACT:
+        for kind, idf, matrix in models:
+            weight = .65 if kind == 'word' else .35
+            q = vector(query,kind,idf)
+            scores = [s + weight * dot(row,q) for s,row in zip(scores,matrix)]
+    else:
+        for vec, matrix in models:
+            weight = .65 if vec.analyzer == 'word' else .35
+            similarity = (matrix @ vec.transform([query]).T).toarray().ravel()
+            scores = [s + weight * float(v) for s, v in zip(scores, similarity)]
     intent = None if re.search(r"\b(no|not|never|without|don t)\b", query) else predict(query)
     ranked = []
     for row, score, doc, name in zip(rows, scores, documents,titles):
@@ -179,15 +191,20 @@ def report(policies):
     documents = [' '.join([r['name'], r['conditions'] or field(p, 'mainText', 'rawText')])
                  for r, p in zip(rows, policies)]
     topics = [[] for _ in rows]
-    vectorizer = TfidfVectorizer(stop_words=sorted(STOP), sublinear_tf=True, max_features=15000)
-    try:
-        matrix = vectorizer.fit_transform(documents)
-    except ValueError:
-        matrix = None
-    if matrix is not None:
-        terms = vectorizer.get_feature_names_out()
-        for i, vector in enumerate(matrix):
-            topics[i] = [str(terms[vector.indices[j]]) for j in vector.data.argsort()[::-1][:5]]
+    if COMPACT:
+        _, matrix = corpus(documents,'report',STOP)
+        for i, row in enumerate(matrix):
+            topics[i] = sorted(row,key=lambda t:(-row[t],t))[:5]
+    else:
+        vectorizer = TfidfVectorizer(stop_words=sorted(STOP), sublinear_tf=True, max_features=15000)
+        try:
+            matrix = vectorizer.fit_transform(documents)
+        except ValueError:
+            matrix = None
+        if matrix is not None:
+            terms = vectorizer.get_feature_names_out()
+            for i, vector in enumerate(matrix):
+                topics[i] = [str(terms[vector.indices[j]]) for j in vector.data.argsort()[::-1][:5]]
     for i, (row, p) in enumerate(zip(rows, policies)):
         flags = ['Missing ' + key for key in ('id', 'conditions', 'resolution') if not row[key]]
         if not row['name'] or not p.get('hasExplicitTitle', True):

@@ -13,6 +13,17 @@ Case uploads are limited to 4 MB on this target. Scanned pages and screenshots r
 Tesseract, which this function does not bundle. Use selectable text or the Docker target
 for OCR. Large libraries can exceed the platform request or response size limits.
 
+### Function size
+
+The root requirements.txt is for Vercel inference only. Keep the pinned packages flat.
+The full training dependencies live in ml/requirements.txt. Do not copy scikit-learn,
+NumPy or SciPy into the serverless runtime. After changing ml/topics.txt or training
+features, run python ml/fit_ranking.py with the full dependencies installed and commit
+the regenerated ml/rank_weights.json. Inference uses this export plus ml/intent_terms.json
+and app/js/intent-weights.js. Test in a fresh Python 3.12 environment with only
+requirements.txt installed and POLICY_COMPACT=1 using python -B -m unittest discover -s ml.
+The Vercel adapter sets this flag automatically. Local and Docker runs use the full scikit-learn matcher by default.
+
 ## Docker
 
 Use a Docker host that runs Python and Tesseract. Set PUBLIC_ORIGIN to the exact public HTTPS origin with no path. Set PORT to the host service port (default 3000). Use the Dockerfile in this folder.

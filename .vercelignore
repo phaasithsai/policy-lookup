@@ -14,3 +14,8 @@
 /ml/select_ranker.py
 /ml/verify_accuracy.py
 /ml/test_*.py
+
+/ml/fit_ranking.py
+/ml/train_intent.py
+/ml/requirements.txt
+/ml/policy_ml.py
