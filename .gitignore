@@ -38,3 +38,12 @@ build/
 web/.next/
 web/out/
 ml/vendor/
+
+# Local evaluation archive only. web/public contains required website assets.
+/public/
+*.log
+*.tsbuildinfo
+.pytest_cache/
+.coverage
+coverage/
+.env.*.local

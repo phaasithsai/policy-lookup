@@ -1,7 +1,0 @@
-﻿query,expected_id,actual_id,status,passed,provenance,record_number,intent
-send me bull from {{Person Name}},ORD-108,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14961,get_invoice
-send me mybill from {{Person Name}},ORD-108,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14971,get_invoice
-what do i need to do to get my iinvoices from {{Person Name}},ORD-108,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14984,get_invoice
-send me bull from {{Person Name}},ORD-108,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15129,get_invoice
-I do not know how I can restore the apss of my user profile,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20245,recover_password
-how can i know if there is anything wrong with my refund,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25949,track_refund

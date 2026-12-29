@@ -1,2 +1,0 @@
-﻿query,expected_id,actual_id,status,passed,provenance,record_number,intent
-i cannot poay for purchase {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),867,cancel_order

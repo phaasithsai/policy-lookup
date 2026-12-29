@@ -6,3 +6,11 @@
 /ml/vendor/
 /web/.next/
 /web/out/
+/bookmarklet/
+/extension/
+/ml/archive_results.py
+/ml/check_lookup.py
+/ml/learn_terms.py
+/ml/select_ranker.py
+/ml/verify_accuracy.py
+/ml/test_*.py

@@ -4,6 +4,14 @@ from unittest.mock import patch
 from unittest import TestCase
 
 class DeploymentRoutes(TestCase):
+    def test_flat_requirements(self):
+        root = Path(__file__).resolve().parents[1]
+        packages = (root / 'requirements.txt').read_text(encoding='ascii').splitlines()
+        self.assertEqual(packages, (root / 'ml/requirements.txt').read_text().splitlines())
+        self.assertTrue(packages)
+        for package in packages:
+            self.assertRegex(package, r'^[a-zA-Z0-9][a-zA-Z0-9_.-]*==[0-9][a-zA-Z0-9_.-]*$')
+
     def test_vercel(self):
         root=Path(__file__).resolve().parents[1]
         sys.path.insert(0,str(root))
