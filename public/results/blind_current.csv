@@ -1,61 +1,61 @@
-﻿query,expected_id,actual_id,status,passed,provenance
-My groceries are running forty minutes behind schedule,ORD-101,ORD-101,review,True,Synthetic Policy Lookup case
-The driver is late and tracking still says on the way,ORD-101,ORD-101,review,True,Synthetic Policy Lookup case
-We ordered four burgers but only got three,ORD-102,ORD-102,review,True,Synthetic Policy Lookup case
-I got the box but one of the accessories is missing,ORD-102,ORD-102,review,True,Synthetic Policy Lookup case
-The mug was cracked when I unwrapped it,ORD-103,ORD-103,review,True,Synthetic Policy Lookup case
-This shipment turned up completely smashed,ORD-103,ORD-103,review,True,Synthetic Policy Lookup case
-Could you cancel yesterday's purchase before you ship it?,ORD-104,ORD-104,review,True,Synthetic Policy Lookup case
-Changed my mind please halt my order,ORD-104,ORD-104,review,True,Synthetic Policy Lookup case
-My card shows the exact same charge twice,ORD-105,ORD-105,review,True,Synthetic Policy Lookup case
-I see duplicate debits for yesterday's groceries,ORD-105,ORD-105,review,True,Synthetic Policy Lookup case
-Has my reimbursement gone through yet?,ORD-106,ORD-106,review,True,Synthetic Policy Lookup case
-I was told a refund was issued last Friday and still see nothing,ORD-106,ORD-106,review,True,Synthetic Policy Lookup case
-Your driver marked it delivered but there is no box here,ORD-107,ORD-107,review,True,Synthetic Policy Lookup case
-The entire shipment went missing even though tracking says delivered,ORD-107,ORD-107,review,True,Synthetic Policy Lookup case
-I need proof of purchase for my accountant,ORD-108,ORD-108,review,True,Synthetic Policy Lookup case
-Where can I grab a PDF of the invoice?,ORD-108,ORD-108,review,True,Synthetic Policy Lookup case
-Help me regain access because I forgot my passwrod,ACC-201,ACC-201,review,True,Synthetic Policy Lookup case
-I cannot recall my sign in password anymore,ACC-201,ACC-201,review,True,Synthetic Policy Lookup case
-After five bad login attempts my profile got locked,ACC-202,ACC-202,review,True,Synthetic Policy Lookup case
-Unlock my account so I can sign in again,ACC-202,ACC-202,review,True,Synthetic Policy Lookup case
-I keep requesting the verification text but my phone stays silent,ACC-203,ACC-203,review,True,Synthetic Policy Lookup case
-The OTP never showed up in my inbox,ACC-203,ACC-203,review,True,Synthetic Policy Lookup case
-I got a sign in alert from another country and it was not me,ACC-204,ACC-204,review,True,Synthetic Policy Lookup case
-Someone hacked into my profile overnight,ACC-204,ACC-204,review,True,Synthetic Policy Lookup case
-I want my entire profile permanently wiped,ACC-205,ACC-205,review,True,Synthetic Policy Lookup case
-How can I terminate my account forever?,ACC-205,ACC-205,review,True,Synthetic Policy Lookup case
-VPN drops whenever I try connecting from home,IT-301,IT-301,review,True,Synthetic Policy Lookup case
-Can't establish a virtual private network connection,IT-301,IT-301,review,True,Synthetic Policy Lookup case
-All my printouts are stuck waiting in the queue,IT-302,IT-302,review,True,Synthetic Policy Lookup case
-Laptop says the office printer is disconnected,IT-302,IT-302,review,True,Synthetic Policy Lookup case
-My outgoing mail keeps getting rejected,IT-303,IT-303,review,True,Synthetic Policy Lookup case
-Every email comes back with a delivery error,IT-303,IT-303,review,True,Synthetic Policy Lookup case
-Could IT install a new design tool on my computer?,IT-304,IT-304,review,True,Synthetic Policy Lookup case
-I need permission to install software,IT-304,IT-304,review,True,Synthetic Policy Lookup case
-I mistakenly deleted a directory on our team drive,IT-305,IT-305,review,True,Synthetic Policy Lookup case
-Can I restore a spreadsheet I removed yesterday?,IT-305,IT-305,review,True,Synthetic Policy Lookup case
-Is shipping free on large orders?,,,none,True,Synthetic Policy Lookup case
-Where can I edit my account email address?,,,none,True,Synthetic Policy Lookup case
-Which payment methods do you accept?,,,none,True,Synthetic Policy Lookup case
-I would like to open a business account,,,none,True,Synthetic Policy Lookup case
-Please cancel my newsletter subscription,,,none,True,Synthetic Policy Lookup case
-How much is the cancellation fee?,,,none,True,Synthetic Policy Lookup case
-I need to change the quantity of my order,,,none,True,Synthetic Policy Lookup case
-Is it possible to have weekend delivery?,,,none,True,Synthetic Policy Lookup case
-My bank declined the transaction,,,none,True,Synthetic Policy Lookup case
-The total printed on my invoice is wrong,,,none,True,Synthetic Policy Lookup case
-What is your refund policy for clearance items?,,,none,True,Synthetic Policy Lookup case
-Can I return an unwanted purchase?,,,none,True,Synthetic Policy Lookup case
-How do I replace my registered mobile number?,,,none,True,Synthetic Policy Lookup case
-I want to change the delivery address,,,none,True,Synthetic Policy Lookup case
-My laptop battery is not charging,,,none,True,Synthetic Policy Lookup case
-I have no internet at home,,,none,True,Synthetic Policy Lookup case
-Can I request a second monitor?,,,none,True,Synthetic Policy Lookup case
-My mouse keeps disconnecting,,,none,True,Synthetic Policy Lookup case
-What is the office WiFi password?,,,none,True,Synthetic Policy Lookup case
-Will it rain in London?,,,none,True,Synthetic Policy Lookup case
-Schedule a meeting for tomorrow,,,none,True,Synthetic Policy Lookup case
-Where can I find open jobs?,,,none,True,Synthetic Policy Lookup case
-Do you offer student discounts?,,,none,True,Synthetic Policy Lookup case
-Thank you so much for everything,,,none,True,Synthetic Policy Lookup case
+﻿query,expected_id,actual_id,status,passed,provenance,record_number,intent
+My groceries are running forty minutes behind schedule,ORD-101,ORD-101,review,True,Synthetic Policy Lookup case,,
+The driver is late and tracking still says on the way,ORD-101,ORD-101,review,True,Synthetic Policy Lookup case,,
+We ordered four burgers but only got three,ORD-102,ORD-102,review,True,Synthetic Policy Lookup case,,
+I got the box but one of the accessories is missing,ORD-102,ORD-102,review,True,Synthetic Policy Lookup case,,
+The mug was cracked when I unwrapped it,ORD-103,ORD-103,review,True,Synthetic Policy Lookup case,,
+This shipment turned up completely smashed,ORD-103,ORD-103,review,True,Synthetic Policy Lookup case,,
+Could you cancel yesterday's purchase before you ship it?,ORD-104,ORD-104,review,True,Synthetic Policy Lookup case,,
+Changed my mind please halt my order,ORD-104,ORD-104,review,True,Synthetic Policy Lookup case,,
+My card shows the exact same charge twice,ORD-105,ORD-105,review,True,Synthetic Policy Lookup case,,
+I see duplicate debits for yesterday's groceries,ORD-105,ORD-105,review,True,Synthetic Policy Lookup case,,
+Has my reimbursement gone through yet?,ORD-106,ORD-106,review,True,Synthetic Policy Lookup case,,
+I was told a refund was issued last Friday and still see nothing,ORD-106,ORD-106,review,True,Synthetic Policy Lookup case,,
+Your driver marked it delivered but there is no box here,ORD-107,ORD-107,review,True,Synthetic Policy Lookup case,,
+The entire shipment went missing even though tracking says delivered,ORD-107,ORD-107,review,True,Synthetic Policy Lookup case,,
+I need proof of purchase for my accountant,ORD-108,ORD-108,review,True,Synthetic Policy Lookup case,,
+Where can I grab a PDF of the invoice?,ORD-108,ORD-108,review,True,Synthetic Policy Lookup case,,
+Help me regain access because I forgot my passwrod,ACC-201,ACC-201,review,True,Synthetic Policy Lookup case,,
+I cannot recall my sign in password anymore,ACC-201,ACC-201,review,True,Synthetic Policy Lookup case,,
+After five bad login attempts my profile got locked,ACC-202,ACC-202,review,True,Synthetic Policy Lookup case,,
+Unlock my account so I can sign in again,ACC-202,ACC-202,review,True,Synthetic Policy Lookup case,,
+I keep requesting the verification text but my phone stays silent,ACC-203,ACC-203,review,True,Synthetic Policy Lookup case,,
+The OTP never showed up in my inbox,ACC-203,ACC-203,review,True,Synthetic Policy Lookup case,,
+I got a sign in alert from another country and it was not me,ACC-204,ACC-204,review,True,Synthetic Policy Lookup case,,
+Someone hacked into my profile overnight,ACC-204,ACC-204,review,True,Synthetic Policy Lookup case,,
+I want my entire profile permanently wiped,ACC-205,ACC-205,review,True,Synthetic Policy Lookup case,,
+How can I terminate my account forever?,ACC-205,ACC-205,review,True,Synthetic Policy Lookup case,,
+VPN drops whenever I try connecting from home,IT-301,IT-301,review,True,Synthetic Policy Lookup case,,
+Can't establish a virtual private network connection,IT-301,IT-301,review,True,Synthetic Policy Lookup case,,
+All my printouts are stuck waiting in the queue,IT-302,IT-302,review,True,Synthetic Policy Lookup case,,
+Laptop says the office printer is disconnected,IT-302,IT-302,review,True,Synthetic Policy Lookup case,,
+My outgoing mail keeps getting rejected,IT-303,IT-303,review,True,Synthetic Policy Lookup case,,
+Every email comes back with a delivery error,IT-303,IT-303,review,True,Synthetic Policy Lookup case,,
+Could IT install a new design tool on my computer?,IT-304,IT-304,review,True,Synthetic Policy Lookup case,,
+I need permission to install software,IT-304,IT-304,review,True,Synthetic Policy Lookup case,,
+I mistakenly deleted a directory on our team drive,IT-305,IT-305,review,True,Synthetic Policy Lookup case,,
+Can I restore a spreadsheet I removed yesterday?,IT-305,IT-305,review,True,Synthetic Policy Lookup case,,
+Is shipping free on large orders?,,,none,True,Synthetic Policy Lookup case,,
+Where can I edit my account email address?,,,none,True,Synthetic Policy Lookup case,,
+Which payment methods do you accept?,,,none,True,Synthetic Policy Lookup case,,
+I would like to open a business account,,,none,True,Synthetic Policy Lookup case,,
+Please cancel my newsletter subscription,,,none,True,Synthetic Policy Lookup case,,
+How much is the cancellation fee?,,,none,True,Synthetic Policy Lookup case,,
+I need to change the quantity of my order,,,none,True,Synthetic Policy Lookup case,,
+Is it possible to have weekend delivery?,,,none,True,Synthetic Policy Lookup case,,
+My bank declined the transaction,,,none,True,Synthetic Policy Lookup case,,
+The total printed on my invoice is wrong,,,none,True,Synthetic Policy Lookup case,,
+What is your refund policy for clearance items?,,,none,True,Synthetic Policy Lookup case,,
+Can I return an unwanted purchase?,,,none,True,Synthetic Policy Lookup case,,
+How do I replace my registered mobile number?,,,none,True,Synthetic Policy Lookup case,,
+I want to change the delivery address,,,none,True,Synthetic Policy Lookup case,,
+My laptop battery is not charging,,,none,True,Synthetic Policy Lookup case,,
+I have no internet at home,,,none,True,Synthetic Policy Lookup case,,
+Can I request a second monitor?,,,none,True,Synthetic Policy Lookup case,,
+My mouse keeps disconnecting,,,none,True,Synthetic Policy Lookup case,,
+What is the office WiFi password?,,,none,True,Synthetic Policy Lookup case,,
+Will it rain in London?,,,none,True,Synthetic Policy Lookup case,,
+Schedule a meeting for tomorrow,,,none,True,Synthetic Policy Lookup case,,
+Where can I find open jobs?,,,none,True,Synthetic Policy Lookup case,,
+Do you offer student discounts?,,,none,True,Synthetic Policy Lookup case,,
+Thank you so much for everything,,,none,True,Synthetic Policy Lookup case,,

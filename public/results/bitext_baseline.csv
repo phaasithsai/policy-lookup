@@ -1,0 +1,501 @@
+﻿query,expected_id,actual_id,status,passed,provenance,record_number,intent
+"I cannot find my invoice #12588, will you mail it to me?",ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14910,get_invoice
+i  do not know what i need to do to download invoice #85632,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14914,get_invoice
+i do not know what i need to do to download invoice #00108,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14918,get_invoice
+where can i get the invoice #12588,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14928,get_invoice
+need help downloading the invoices from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14929,get_invoice
+i want help downloading my invoices from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14936,get_invoice
+send me bill from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14951,get_invoice
+I want to download my invoice from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14953,get_invoice
+send me bull from {{Person Name}},ORD-108,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14961,get_invoice
+i dont know how i can download my invoice #12588,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14962,get_invoice
+I'm trying to download the invoice #00108,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14963,get_invoice
+need to get the invoices from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14965,get_invoice
+need assistance to download invoice #00108,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14967,get_invoice
+"I have to download the invoice from {{Person Name}}, help me",ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14968,get_invoice
+send me mybill from {{Person Name}},ORD-108,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14971,get_invoice
+can uhelp me get my damn bill from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14975,get_invoice
+what do i need to do to get my iinvoices from {{Person Name}},ORD-108,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14984,get_invoice
+get invoice from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14989,get_invoice
+assistance downloading my invoice from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15001,get_invoice
+get bill #85632,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15004,get_invoice
+I need help to get my bill from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15005,get_invoice
+I do not know how I can get bill #37777,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15013,get_invoice
+"I would like to get my invoice from {{Person Name}}, how to do it?",ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15016,get_invoice
+I don't know how I can download my invoice #85632,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15021,get_invoice
+i dont know what i have to do to download the invoice #12588,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15033,get_invoice
+help me download my invoice #12588,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15034,get_invoice
+getting invoices from June,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15035,get_invoice
+send me bill from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15040,get_invoice
+i dont know what i need to do to get the bill #37777,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15042,get_invoice
+would it be possible to download the invoice from {{Person Name}}?,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15043,get_invoice
+can ya help me downloading the bill from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15044,get_invoice
+"I would like to download my invoices from {{Person Name}}, help me",ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15045,get_invoice
+I don't know how I can download my invoice #37777,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15055,get_invoice
+I need to get my invoice from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15062,get_invoice
+i dont know what i need to do to get the bill #00108,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15063,get_invoice
+I don't know what I need to do to download bill #85632,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15065,get_invoice
+"I need to get my bill from {{Person Name}}, how can I do it?",ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15067,get_invoice
+I have got to download my goddamn invoice from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15074,get_invoice
+i try to get the inovice #00108,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15093,get_invoice
+"I have lost bill #37777, could you send it to me?",ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15116,get_invoice
+can I get my bill from {{Person Name}}?,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15117,get_invoice
+I do not know what to do to get my bills from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15123,get_invoice
+I don't know how I can download my invoice from {{Person Name}},ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15125,get_invoice
+send me bull from {{Person Name}},ORD-108,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15129,get_invoice
+get bill #12588,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15135,get_invoice
+i do not know whati need to do to download bill #37777,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15137,get_invoice
+how do I get the bills from {{Person Name}}?,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15145,get_invoice
+i dont know what i need to do to get the bill #12588,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15160,get_invoice
+"I need to download my invoice #12588, can you help me?",ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15163,get_invoice
+I do not know what I need to do to download invoice #85632,ORD-108,ORD-108,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),15169,get_invoice
+where can i find information about my gold account deletion,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10919,delete_account
+i dont know what to do to delete my platinum account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10927,delete_account
+I need information about the cancellation of a {{Account Type}} account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10938,delete_account
+help me to close the platinum account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10939,delete_account
+removing {{Account Type}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10946,delete_account
+how can I get information about my {{Account Category}} account removal?,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10949,delete_account
+i don use my pro account help me close it,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10950,delete_account
+what do I have to do to close the {{Account Type}} account?,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10961,delete_account
+cancel standard acount,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10967,delete_account
+i do not know what i have to do to remove the {{Account Type}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10974,delete_account
+can you help me to cancel the {{Account Type}} account?,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10975,delete_account
+I have problems with the cancellation of a {{Account Type}} account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10976,delete_account
+cancelin {{Account Type}} account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10984,delete_account
+i have a problem with the deletino of a gold account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10991,delete_account
+I have a problem with standard account cancellations,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11006,delete_account
+cancel gold account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11019,delete_account
+give me information about the cancellation of a gold account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11042,delete_account
+I do not know what I have to do to close a {{Account Type}} accoint,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11062,delete_account
+I am trying toclose the standard account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11071,delete_account
+removing {{Account Category}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11077,delete_account
+I need information about the cancellation of my {{Account Type}} account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11084,delete_account
+I need information about the cancellation of my {{Account Type}} account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11112,delete_account
+close standard account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11117,delete_account
+I don't know how to cancel the standard account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11119,delete_account
+delete gold account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11136,delete_account
+how can I cancel the {{Account Category}} account?,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11146,delete_account
+I do not know what I hae to do to close the {{Account Category}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11167,delete_account
+can I remove a freemium account?,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11168,delete_account
+problem with the removal of my {{Account Category}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11172,delete_account
+i dont use m freemium account I'm trying to cancel it,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11177,delete_account
+I do not know what I have to do to delete a {{Account Category}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11179,delete_account
+I want assistance deleting my standard account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11181,delete_account
+I do not know how I can delete a standard account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11185,delete_account
+how can i get information about pro account cancellations,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11188,delete_account
+cancelin {{Account Category}} account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11191,delete_account
+could you help me cancelling the standard account?,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11215,delete_account
+I want assistance canceling a {{Account Category}} acount,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11223,delete_account
+I want help to cancel the freemium account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11233,delete_account
+I want information about a {{Account Category}} account cancellation,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11242,delete_account
+remove premium account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11254,delete_account
+I want information about the termination of a {{Account Type}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11255,delete_account
+problem with premium account terminations,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11268,delete_account
+removing {{Account Category}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11272,delete_account
+"I never use the damn gold account, can I delete it?",ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11292,delete_account
+i dont know what i need to do to cancel a premium accounnt,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11296,delete_account
+cancelin {{Account Type}} account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11301,delete_account
+have a problem with the cancellation of my gold account,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11303,delete_account
+find information about the deletion of a {{Account Type}} account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11316,delete_account
+problem with platinum account removals,ACC-205,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11319,delete_account
+i do not know how ot delete my standard account,ACC-205,ACC-205,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11327,delete_account
+i want assistance canceling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20,cancel_order
+I can no longer afford purchase {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),37,cancel_order
+cance order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),48,cancel_order
+canceling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),51,cancel_order
+how to cancel order {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),52,cancel_order
+"I can't afford order {{Order Number}}, help me cancelling it",ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),59,cancel_order
+I need assistancde cancelling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),71,cancel_order
+I want assistance canceling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),81,cancel_order
+I can no longer afford purchase {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),82,cancel_order
+can you help me to cancel purchase {{Order Number}}?,ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),87,cancel_order
+I want assistance to cancel order {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),98,cancel_order
+I want assistance to cancel order {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),99,cancel_order
+I have problems with cancelling purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),112,cancel_order
+cance order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),119,cancel_order
+can uhelp me cancelling purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),120,cancel_order
+i no longer want purchase  {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),127,cancel_order
+question about canceling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),129,cancel_order
+I no longer want purchase {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),149,cancel_order
+"I can't afford order {{Order Number}}, could I cancel it?",ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),176,cancel_order
+i need assistance to cancel order {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),204,cancel_order
+I need assistance cancelling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),213,cancel_order
+cance order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),220,cancel_order
+help canceling purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),238,cancel_order
+"I can't afford order {{Order Number}}, help me cancelling it",ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),241,cancel_order
+I need assistance to cancel order {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),242,cancel_order
+i can no longer afford purchase {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),251,cancel_order
+I need assistance to cancel order {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),256,cancel_order
+I don't know how I colud cancel order {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),263,cancel_order
+help me cancel purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),265,cancel_order
+can you help me cancelong purchase {{Order Number}}?,ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),266,cancel_order
+i want help to cancel order {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),272,cancel_order
+i want help cancelling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),274,cancel_order
+"I do not want my last bloody item, cancel order {{Order Number}}",ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),289,cancel_order
+i dont want order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),291,cancel_order
+I need help with cancelling purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),294,cancel_order
+assistance to cancel purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),302,cancel_order
+help to cancel purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),303,cancel_order
+i dont want purchase {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),305,cancel_order
+canceling order,ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),312,cancel_order
+help me cancel purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),321,cancel_order
+i obught some item help me canceling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),323,cancel_order
+I need assistance cancelling order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),329,cancel_order
+I can no longer afford purchase {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),331,cancel_order
+I need help with cancelling purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),338,cancel_order
+cance order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),347,cancel_order
+i dont want order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),353,cancel_order
+i dont want order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),364,cancel_order
+I can no longer afford purchase {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),365,cancel_order
+help to cancel purchase {{Order Number}},ORD-104,ORD-104,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),381,cancel_order
+cance order {{Order Number}},ORD-104,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),402,cancel_order
+what do i have to do to recover my user account key,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19898,recover_password
+have a question about the lost pass,ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19904,recover_password
+information aboutforgotten pass,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19909,recover_password
+I do not know how I can recover my profile access key,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19919,recover_password
+i need help to recover my account access key,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19931,recover_password
+want assistance restoring my profile PIN,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19934,recover_password
+I have to restore my profile PIN,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19937,recover_password
+can I reset the key of my user profile?,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19948,recover_password
+can you help me recover my user account PIN code ?,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19979,recover_password
+help me to retrieve my PIN code,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19980,recover_password
+I want assistance restoring my profile PIN code,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19988,recover_password
+i dont know what to do to recover my account key,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20023,recover_password
+i have to reset my pwd can ya hepl me,ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20029,recover_password
+"I forgot my user password, help me to reset it",ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20036,recover_password
+I try to retrieve the PIN code of my account,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20040,recover_password
+"I forgot the fucking pass of my account, I need to reset it",ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20041,recover_password
+i want assistance to restore the access key of my account,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20044,recover_password
+i have to retrieve the key of my user how do i do it,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20048,recover_password
+can you help me to retrieve my user profile key?,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20050,recover_password
+where do I restore my user pass?,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20063,recover_password
+I need assistance to reset my user profile key,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20075,recover_password
+help me to restore the access key of my user profile,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20078,recover_password
+where do I retrieve my profile pwd?,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20094,recover_password
+can I restore my password?,ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20096,recover_password
+where do i retrieve my user acount key,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20109,recover_password
+I need help retrieving the PIN of my user profile,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20113,recover_password
+I can't reset my account access key,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20115,recover_password
+can I restore my access key?,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20120,recover_password
+"I forgot the bloody key of my account, where to retrieve it?",ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20125,recover_password
+help me reset my PIN,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20138,recover_password
+I need assistance to restore the password of my profile,ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20140,recover_password
+i have problems with the pin reset,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20141,recover_password
+I don't know how I could restore my user key,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20145,recover_password
+I have gotto retrieve my user pwd,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20158,recover_password
+I need assistance retrieving the access key of my account,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20160,recover_password
+how to recove the pin of my profile,ACC-201,ACC-205,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20177,recover_password
+where can i find information about a lost pwd,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20186,recover_password
+si it possible to reset my user account access key,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20195,recover_password
+how can i find information about my access key recovery,ACC-201,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20196,recover_password
+"someone stole my profile PIN, how can I reset it?",ACC-201,ACC-205,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20197,recover_password
+I need assistance to reset my user profile password,ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20203,recover_password
+is it possible to retrieve the pin code of my account,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20210,recover_password
+question about a lost PIN,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20212,recover_password
+what do I have to do to restore my account key?,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20219,recover_password
+help me recovering the password of my account,ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20237,recover_password
+can you help me retrieving my user profile password?,ACC-201,ACC-201,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20240,recover_password
+"I have lost my profile access key, where can I recover it?",ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20244,recover_password
+I do not know how I can restore the apss of my user profile,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20245,recover_password
+I need to retrieve my PIN,ACC-201,IT-305,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20262,recover_password
+help me reset my use pin,ACC-201,ACC-203,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),20267,recover_password
+I don't know what to do to check the status of my rebate,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25879,track_refund
+i cannot check if there is anything new on the reimbursement,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25881,track_refund
+I have to see the current status of my reimbursement,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25883,track_refund
+I'm waiting for an rebate of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25894,track_refund
+I try to know if there is anything new on my compensation,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25896,track_refund
+I'm waiting for a ocmpensation of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25907,track_refund
+help knowing if there is anything new on the restitution,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25913,track_refund
+I'm waiting for a ocmpensation of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25920,track_refund
+I am waiting for a reimbursement of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25940,track_refund
+I have got to track the compensation,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25947,track_refund
+I cannot check the current status of the rebate,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25948,track_refund
+how can i know if there is anything wrong with my refund,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25949,track_refund
+I'm waiting for a reimbursement of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25955,track_refund
+can you help me see my compensation status?,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25956,track_refund
+I'm waiting for a reimbursement of 1200dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25958,track_refund
+I want to see my compensation current status,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25962,track_refund
+need assistance checking my compensation current status,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25965,track_refund
+i expect a refund of {{Refund Amount}} dollars has it been processed,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25972,track_refund
+I need to track my fucking compensation,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25975,track_refund
+would it be possible to check my compensation status,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25976,track_refund
+I exxpect a rebate of {{Currency Symbol}}{{Refund Amount}},ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25980,track_refund
+how to see the current status of my compensation?,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),25986,track_refund
+I'm waiting for a ocmpensation of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26000,track_refund
+how do I see if there are any updates on my compensation?,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26005,track_refund
+I'm waiting for a compensation of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26007,track_refund
+I'm waiting for a reimbursement of 1499dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26008,track_refund
+can uhelp me check the compensation current status,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26026,track_refund
+I'm waiting for a fucking compensatio of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26032,track_refund
+I expect a restitution of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26042,track_refund
+i cannot check if there are any news on the compensation,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26045,track_refund
+I'm waiting for a refund of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26049,track_refund
+where to know if there is anything new on the rebate,ORD-106,,none,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26056,track_refund
+I do not know what to do to track my reimbursement,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26083,track_refund
+I'm waiting for a refund of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26099,track_refund
+checking refund status,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26100,track_refund
+I'm waiting for a refund of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26103,track_refund
+I am waiting for a reimbursement of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26105,track_refund
+how can I check the refund current status?,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26107,track_refund
+where to check the restitution status?,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26121,track_refund
+i expect a restitution of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26122,track_refund
+I'm waiting for a reimbursement of 160dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26124,track_refund
+I'm waiting for a ocmpensation of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26128,track_refund
+I'm waiting for a compensation of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26131,track_refund
+see my restitution current status,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26135,track_refund
+I am waiting for a reimbursement of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26139,track_refund
+help me checking the goddamn reimbursement current status,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26147,track_refund
+"I have to check the rebate status, I need assistance",ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26151,track_refund
+I exxpect a rebate of {{Currency Symbol}}{{Refund Amount}},ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26155,track_refund
+i expect a restitution of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26159,track_refund
+I expect a restitution of {{Refund Amount}} dollars,ORD-106,ORD-106,review,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),26178,track_refund
+help modifying the shipping address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2000,change_shipping_address
+i have problems editing my address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2012,change_shipping_address
+i submitted an wrong address i need help to edit it,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2018,change_shipping_address
+help trying to modify the damn address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2021,change_shipping_address
+wanna know more about updating my delivery address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2029,change_shipping_address
+I want help to edit the address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2033,change_shipping_address
+i need support modifying my delivery addtess,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2042,change_shipping_address
+need assistance modifying theshipping address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2045,change_shipping_address
+I want to know more about correcting the delivery address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2051,change_shipping_address
+support changing the address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2053,change_shipping_address
+can I update the delivery address?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2059,change_shipping_address
+I have an issue correcting my damn delivery address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2064,change_shipping_address
+I have an error editing the delivery address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2066,change_shipping_address
+there are errors trying to change the shipping address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2071,change_shipping_address
+I need support trying to update my shipping address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2072,change_shipping_address
+I cannot modify the delivery address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2079,change_shipping_address
+tghere is a problem trying to change the delivery address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2086,change_shipping_address
+I have problems editing the shipping address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2088,change_shipping_address
+"I entered a wrong address, will you help me update it?",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2096,change_shipping_address
+I am trying to update my shipping address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2102,change_shipping_address
+error modifying  delivery address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2112,change_shipping_address
+I want help trying to edit my addreds,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2115,change_shipping_address
+can you tell me more about correcting the shipping address?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2117,change_shipping_address
+"the address changed, I need assistace editing it",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2126,change_shipping_address
+issues updating shipping address,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),2128,change_shipping_address
+where to see your accepted payment methods?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4930,check_payment_methods
+"I have to list your accepted payment methods, I need help",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4932,check_payment_methods
+I'm trying to check ur payment modalitise,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4938,check_payment_methods
+I try to see what payment options are accrpted,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4939,check_payment_methods
+help me seeing the payment modalities,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4940,check_payment_methods
+"I have to check your payment methods, how do I do it?",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4943,check_payment_methods
+see the available payment options,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4945,check_payment_methods
+need help to check ur payment methods,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4948,check_payment_methods
+how to see the available payment modalities?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4949,check_payment_methods
+I am trying to list the allowed payment methods,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4952,check_payment_methods
+i do not know what i have to do to list the payment methods,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4954,check_payment_methods
+I need help to see what payment methods are accepted,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4963,check_payment_methods
+want help to see the available payment modalities,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4965,check_payment_methods
+what are the payment payment modalities available?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4967,check_payment_methods
+can you help me checking the allowed payment modalities ?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4980,check_payment_methods
+"I have to list the payment options, I need assistance",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4985,check_payment_methods
+show me your allowed payment options,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),4991,check_payment_methods
+I want assistance listing the accepted paymment options,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5003,check_payment_methods
+how can I see the allowed payment methods?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5008,check_payment_methods
+i need help checking ur accepted payment methods,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5011,check_payment_methods
+I don't know what I have to do to list the payment methods,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5013,check_payment_methods
+what do I have to do to see the allowed payment methods?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5015,check_payment_methods
+i want help seeing what payment methods uaccept,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5018,check_payment_methods
+need to check ur allowed payment methods,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5025,check_payment_methods
+how can i list the allowedd payment options,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5039,check_payment_methods
+I try to check in which cases can I ask to be reimbursed,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5923,check_refund_policy
+I am trying to see in what cases can I request my money back,,ORD-106,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5949,check_refund_policy
+can ya show me in what situations can i ask to be reimbursed,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5954,check_refund_policy
+see in what situations can I ask for a refund,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5959,check_refund_policy
+could I see in what cases can I ask for a refund?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5963,check_refund_policy
+I have to see in what cases can I request a refund,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5970,check_refund_policy
+see in which cases can I request my money back,,ORD-106,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5971,check_refund_policy
+I have to see under what circumstances can I ask for refunds,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5986,check_refund_policy
+i have to see how long refunds take,,ORD-106,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5989,check_refund_policy
+I'm trying to check how long reimbursements take,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5990,check_refund_policy
+help me see in what situations can i request a reimbursement,,ORD-106,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5992,check_refund_policy
+can you show me in what situations can I request refunds?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),5993,check_refund_policy
+i need help checking in what cases can i ask  to be refunded,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6004,check_refund_policy
+I need to see in which cases can I request the damn refunds,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6007,check_refund_policy
+need to check in which cases can i request an reimbursement,,ORD-106,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6014,check_refund_policy
+help me check in which casesx can I ask for reimbursements,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6017,check_refund_policy
+help me see in what cases can i request a reimbursement,,ORD-106,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6030,check_refund_policy
+in which situations can I ask for a goddamn reimbursement?,,ORD-106,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6032,check_refund_policy
+want assistance seeing your money back policy,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6033,check_refund_policy
+could you help me check your money back guarantee?,,ORD-106,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6034,check_refund_policy
+could I see in which cases can I request a fucking refund?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6043,check_refund_policy
+want help seeing in which cases can i request a refund,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6047,check_refund_policy
+assistance to check in whih cases can I ask for refunds,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6049,check_refund_policy
+check in what cases can I request to be reimbursed,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6054,check_refund_policy
+need help to check in which cases can i ask to be refunded,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),6060,check_refund_policy
+can i contact someone,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8920,contact_human_agent
+need help to contact a human agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8930,contact_human_agent
+I want assistance to talk to a human agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8933,contact_human_agent
+transferring to operator,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8938,contact_human_agent
+help me contacting a fucking human agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8942,contact_human_agent
+can you help me to talk with an agent?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8945,contact_human_agent
+I want help to talk to a live agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8948,contact_human_agent
+is it possible to talk with somebody?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8957,contact_human_agent
+assistance talking with a person,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8966,contact_human_agent
+i do not know how i can talk to a human agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8980,contact_human_agent
+"you are not helpful at all, can you direct to me a person?",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8995,contact_human_agent
+i want assistance to chat with an agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),8999,contact_human_agent
+I cannot speak to a goddamn live agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9002,contact_human_agent
+speak  to person,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9028,contact_human_agent
+what do i need to do to chat with an operator,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9033,contact_human_agent
+I do not know what I need to do to talk to a humaqn agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9037,contact_human_agent
+I need to chat with an agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9039,contact_human_agent
+help me to talk to a live agent,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9041,contact_human_agent
+i dont know what i need to do to speak to an operator,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9064,contact_human_agent
+can you help me contact somebody?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9065,contact_human_agent
+can I chat with a live agent?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9068,contact_human_agent
+i need help speaking with a person,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9084,contact_human_agent
+i do not know what to do to talk with an operator,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9085,contact_human_agent
+I don't know what I need to do to chat with a person,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9087,contact_human_agent
+I don't know what I have to do to talk to someone,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9100,contact_human_agent
+opening new freemium account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9920,create_account
+opneing new {{Account Type}} account for daughter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9931,create_account
+information about opening {{Account Category}} accounts,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9933,create_account
+I need help creating a premium account for my daughter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9945,create_account
+help me opening a pro account for my fiance,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9955,create_account
+can ya help me to create a platinum account for my fiance,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9963,create_account
+I want to know  more about opening {{Account Type}} accounts,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9971,create_account
+i do not know how to create a {{Account Category}} account for my dad,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9976,create_account
+i have a question about creating a {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9977,create_account
+have problems with creating my standard account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9988,create_account
+i aint registered yet could i create a bloody gold acocunt,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9989,create_account
+open another {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),9997,create_account
+"I do not have a freemium account, I try to register",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10002,create_account
+opneing new {{Account Category}} account for daughter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10008,create_account
+can I open a standard account for my daughter?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10009,create_account
+i have a questio about creating platinum accounts,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10034,create_account
+how do I create a platinum account?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10036,create_account
+where to create a standard account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10046,create_account
+create {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10047,create_account
+i want help to create a different damn platinum account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10063,create_account
+"I have to create a platinum account, help me",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10064,create_account
+"I do not have a {{Account Type}} account yet, I try to register",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10066,create_account
+how do i create a freemium account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10081,create_account
+want help opening a {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10091,create_account
+I want help to open a {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),10104,create_account
+help to see what delivery methods are available,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11909,delivery_options
+could you give me information about the shipment methods?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11922,delivery_options
+can you tell me more about the methods for delivery?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11930,delivery_options
+I need help seeing the options for shipment,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11954,delivery_options
+"I want to see what shipment options I have, how do I do it?",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11957,delivery_options
+how can i get information about the options for delivery,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11962,delivery_options
+show me what options for delivery are there,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11972,delivery_options
+help me see what damn shipment methods are available,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11975,delivery_options
+"I want to see the delivery methods, help me",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11981,delivery_options
+can I order from {{Delivery Country}}?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11986,delivery_options
+can I ordrr from {{Delivery City}}?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),11991,delivery_options
+help me to check what shipping methods you offer,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12006,delivery_options
+can I order from {{Delivery City}}?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12011,delivery_options
+I have got to see what shipment options I can choose,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12013,delivery_options
+can I order from {{Delivery Country}}?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12037,delivery_options
+can i order from {{Delivery Country}},,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12047,delivery_options
+"I want to see what shipping options I can choose, help me",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12049,delivery_options
+do uship to {{Delivery City}},,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12056,delivery_options
+how to see the shipping methods,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12075,delivery_options
+show me what shipping methods I have,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12081,delivery_options
+can i order from {{Delivery Country}},,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12097,delivery_options
+can i order from {{Delivery Country}},,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12107,delivery_options
+can i order from {{Delivery City}},,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12111,delivery_options
+need help to check the shipment methods,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12113,delivery_options
+can ya help me to see what shipment options i can choose,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),12116,delivery_options
+modifying info on {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13902,edit_account
+correctdata on {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13903,edit_account
+edit premium accont,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13904,edit_account
+help to edit the information on my user profile,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13905,edit_account
+edit info on {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13913,edit_account
+changing details on gold account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13914,edit_account
+editing information on {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13916,edit_account
+updating information on {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13923,edit_account
+editing information on {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13931,edit_account
+modify {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13947,edit_account
+edit {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13962,edit_account
+updating {{Account Type}} accojnt,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13964,edit_account
+edit info on {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13973,edit_account
+modifying details on pro account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13974,edit_account
+"I would like to edit some of my user details, I need help",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13978,edit_account
+correct details on premium account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13979,edit_account
+"I have to edit the info on my profile, how to do it?",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13982,edit_account
+I try to change the fucking personal details,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13984,edit_account
+update inforemation on {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13986,edit_account
+update inforemation on {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13996,edit_account
+modifying info on {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),13999,edit_account
+correcting info on pro account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14000,edit_account
+edit {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14011,edit_account
+modifying info on {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14013,edit_account
+i have got to change the details on my user i need help,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),14024,edit_account
+I have got to subscrie to the company newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16900,newsletter_subscription
+I need assistance unsubscribing to the newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16906,newsletter_subscription
+I want help cancelling my corporate newsletter subscription,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16916,newsletter_subscription
+I can't see the status of my subscription to your newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16919,newsletter_subscription
+"I have to subscribe to the newsletter, I need help",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16932,newsletter_subscription
+i do not know how i can unubscribe to the newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16933,newsletter_subscription
+i dont know what i need to do to sign up to the newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16946,newsletter_subscription
+"I have got to receive your corporate newsletter, I need help",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16957,newsletter_subscription
+is it possible to cancel the subscription to the newsletter?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16958,newsletter_subscription
+wanna know more about my corporate newsletter subscription,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16959,newsletter_subscription
+help me sign up to ur company newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16961,newsletter_subscription
+I want help to unsubscribe to the company newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16962,newsletter_subscription
+need help signing up to the newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16966,newsletter_subscription
+i need help to unsubscribe from ur company newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16970,newsletter_subscription
+I cannot unsubscribe to your newslettewr,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16972,newsletter_subscription
+how can I subscribe to the corporate newsletter?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),16994,newsletter_subscription
+i have glt to receive the newsletter help me,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17003,newsletter_subscription
+I would like to cancel the subscription to your newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17005,newsletter_subscription
+"I have to receive your newsletter, how do I do it?",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17010,newsletter_subscription
+see the status of my newsletter subscription,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17011,newsletter_subscription
+"I need to receive your company newsletter, how to do it?",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17024,newsletter_subscription
+assistance to sign up to ur corporate newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17026,newsletter_subscription
+help me seeing the status of my newsletter subsxcription,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17034,newsletter_subscription
+assistance unsubscribing from your company newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17037,newsletter_subscription
+want help unsubscribing to your company newsletter,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),17043,newsletter_subscription
+want help to earn an few of your item,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18896,place_order
+help me to shop some of your product,,ORD-103,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18899,place_order
+where do I earn some products?,,ORD-102,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18907,place_order
+I need assistance to acquire an article,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18911,place_order
+I need assistance to shop a product,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18919,place_order
+how to order some products?,,ORD-102,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18924,place_order
+i needhelp to acquire several items,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18925,place_order
+what do I have to do to order somethingh?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18933,place_order
+how do I order some of your article?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18936,place_order
+i do not know what i need to do to hsop several articles,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18938,place_order
+where do I buy something?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18944,place_order
+where can i order somedthing,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18950,place_order
+need assistance to acquire several of ur article,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18951,place_order
+help me to uby several products,,ORD-102,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18962,place_order
+I need assistance ordering several bloody items,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18969,place_order
+I do not know how to shop some items,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18978,place_order
+"I have got to shop a damn item, how to do it?",,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18980,place_order
+can you help me to  buy some articles?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18984,place_order
+i want assistance acquiring a few of ur article,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18993,place_order
+i dont know how  to purchase several products,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),18994,place_order
+assistance purchasing some items,,ORD-102,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19002,place_order
+I don't know what to do to order several items,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19009,place_order
+is it possible to purchase several bloody items?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19015,place_order
+i need help purchasing several items,,ORD-102,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19025,place_order
+i dont know what i need to do to shop a few of ur product,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),19038,place_order
+i dont know how to change to the {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23881,switch_account
+i do not know how to switch to the {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23882,switch_account
+changing to platinum account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23889,switch_account
+I try to change to the {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23890,switch_account
+use {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23895,switch_account
+I do not know what to do to change to another user profile,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23897,switch_account
+i want assistance switching to the pro account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23901,switch_account
+help changing to the {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23902,switch_account
+change to the premium account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23932,switch_account
+what do I need to do to switch to the {{Account Category}} account?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23944,switch_account
+acn i switch to the pro account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23949,switch_account
+use {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23951,switch_account
+is it possible to change to the {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23954,switch_account
+using {{Account Type}} account,,ACC-204,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23962,switch_account
+how  can I use the freemium account?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23972,switch_account
+I need assistance changing to the premium account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23978,switch_account
+could you help me changing to the {{Account Type}} account?,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23980,switch_account
+use {{Account Category}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),23984,switch_account
+want help to change to the {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),24009,switch_account
+"I have to use the {{Account Category}} profile, how to do it?",,ACC-205,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),24022,switch_account
+can i use the freemium rpofile,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),24033,switch_account
+I want help to change to the freemium account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),24039,switch_account
+i do not know how i can switch to the platinum account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),24042,switch_account
+assistance to change to the goddamn {{Account Type}} account,,,none,True,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),24045,switch_account
+can you help me switching to the pro account?,,ACC-205,review,False,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/),24048,switch_account

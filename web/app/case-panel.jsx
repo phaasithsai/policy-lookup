@@ -2,6 +2,9 @@
 import {useRef,useState,useEffect} from "react";
 import {UploadCloud,PenLine,FileText,Check,Copy,X,Search,ChevronDown,ArrowRight,LoaderCircle,ShieldCheck} from "lucide-react";
 
+const vercelBuild = process.env.NEXT_PUBLIC_POLICY_VERCEL === "1";
+const maxMB = vercelBuild ? 4 : 10;
+
 function FileArt(){
   return <img src="/upload.svg" alt="" width="166" height="103" draggable={false}/>;
 }
@@ -34,7 +37,7 @@ export function CasePanel({add,importButton,toggle,query,setQuery,reset,lookup,b
     if(disabled||!files.length)return;
     if(files.length!==1)return notify("Choose one case file at a time.");
     const item=files[0];
-    if(!item.size||item.size>10485760)return notify("Select a nonempty file up to 10 MB.");
+    if(!item.size||item.size>maxMB*1024*1024)return notify(`Select a nonempty file up to ${maxMB} MB.`);
     clear();setBusy(true);setReading(true);
     try{
       const ext=item.name.split(".").pop().toLowerCase();
@@ -94,7 +97,7 @@ export function CasePanel({add,importButton,toggle,query,setQuery,reset,lookup,b
         <button type="button" className={"dropzone "+(drag?"dragging":"")} disabled={disabled} onClick={()=>input.current.click()}>
           <FileArt/>
           <span className="drop-title">{drag?"Drop to find a policy":"Drop a case file here"}</span>
-          <span className="formats">PDF, Word, screenshots, email, spreadsheets or text · 10 MB max</span>
+          <span className="formats">PDF, Word, {vercelBuild ? "" : "screenshots, "}email, spreadsheets or text · {maxMB} MB max</span>
           <span className="btn primary"><UploadCloud size={19}/>Upload case</span>
         </button>
 

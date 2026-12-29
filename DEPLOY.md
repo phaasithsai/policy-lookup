@@ -1,8 +1,21 @@
 # Policy Lookup
 
-## Launch
+## Vercel
 
-Use a Docker host that runs Python and Tesseract. Set PUBLIC_ORIGIN to the exact public HTTPS origin with no path. Set PORT to the host service port (default 3000). Use the Dockerfile in this folder. The legacy Vercel static app does not serve this version.
+Use the repository root as Root Directory and the Other framework preset. Let vercel.json
+control the build and output directory. The build installs web/package-lock.json before
+running Next.js and copies the two browser parser scripts into web/out. Commit the new
+Python function, scripts, model data, configs and requirements with the frontend.
+Keep Vercel system environment variables enabled. For a custom domain set PUBLIC_ORIGIN
+to its exact HTTPS origin without a trailing path. Test /healthz and a sample lookup
+on the deployment URL. The local evaluation archive under public/ is excluded.
+Case uploads are limited to 4 MB on this target. Scanned pages and screenshots require
+Tesseract, which this function does not bundle. Use selectable text or the Docker target
+for OCR. Large libraries can exceed the platform request or response size limits.
+
+## Docker
+
+Use a Docker host that runs Python and Tesseract. Set PUBLIC_ORIGIN to the exact public HTTPS origin with no path. Set PORT to the host service port (default 3000). Use the Dockerfile in this folder.
 
 Example for a host with an HTTPS reverse proxy on the same machine, replacing the example hostname before use.
 
@@ -28,4 +41,4 @@ Browser tools transfer selected content by message. The bookmark may open a new 
 
 ## Verify locally
 
-Use Python 3.12 and Tesseract with English data. Install ml/requirements.txt in an isolated environment. The ZIP includes a built web/out. Start with python ml/desk.py and open http://localhost:3000. Run python -m unittest discover -s ml and node tests/lookup-live.js with the server running. The sample policies are fictional. Use actual reviewed policies before responding to customers.
+Use Python 3.12 and Tesseract with English data. Install ml/requirements.txt in an isolated environment. Run npm --prefix web ci and npm run build to create web/out. Start with python ml/desk.py and open http://localhost:3000. Run python -m unittest discover -s ml and node tests/lookup-live.js with the server running. The sample policies are fictional. Use actual reviewed policies before responding to customers.

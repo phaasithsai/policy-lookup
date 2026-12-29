@@ -19,7 +19,7 @@ from werkzeug.exceptions import HTTPException
 from case_files import MAX_BYTES, read_case
 
 
-def create_app(lookup, report):
+def create_app(lookup, report, *, deployment_hosts=None):
     app = Flask('policy_lookup', static_folder=None)
     app.config.update(MAX_CONTENT_LENGTH=12_000_000)
     file_slots = BoundedSemaphore(2)
@@ -31,6 +31,9 @@ def create_app(lookup, report):
         raise ValueError('PUBLIC_ORIGIN must be a single HTTPS origin')
     hosts = {parsed.netloc} if public else {'localhost:3000', '127.0.0.1:3000'}
 
+    if deployment_hosts is not None:
+        hosts = set(deployment_hosts) | ({parsed.netloc} if public else set())
+
     @app.before_request
     def protect():
         if request.path == '/healthz':
@@ -38,7 +41,7 @@ def create_app(lookup, report):
         if request.host not in hosts:
             abort(403)
         if request.method == 'POST':
-            origin = public or request.host_url.rstrip('/')
+            origin = request.host_url.rstrip('/') if deployment_hosts is not None else (public or request.host_url.rstrip('/'))
             if request.headers.get('Origin', origin) != origin:
                 abort(403)
             if request.headers.get('Sec-Fetch-Site') == 'cross-site':
@@ -72,7 +75,7 @@ def create_app(lookup, report):
 
     @app.get('/healthz')
     def health():
-        ready = (WEB / 'index.html').is_file()
+        ready = deployment_hosts is not None or (WEB / 'index.html').is_file()
         return jsonify(status='ready' if ready else 'missing frontend'), 200 if ready else 503
 
     @app.post('/api/case')
@@ -117,7 +120,7 @@ def create_app(lookup, report):
     def extension():
         data = io.BytesIO()
         with zipfile.ZipFile(data, 'w', zipfile.ZIP_DEFLATED) as archive:
-            origin = public or request.host_url.rstrip('/')
+            origin = request.host_url.rstrip('/') if deployment_hosts is not None else (public or request.host_url.rstrip('/'))
             folder = ROOT / 'browser-tools'
             manifest = json.loads((folder / 'manifest.json').read_text(encoding='utf8'))
             host = urlsplit(origin)

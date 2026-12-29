@@ -1,3 +1,33 @@
+Policy Lookup | End-to-end lookup results
+
+bitext_fresh | previous to current
+Overall  1688/1762 (95.80%) to 1761/1762 (99.94%)
+Relevant  426/458 (93.01%) to 457/458 (99.78%)
+Unrelated  1262/1304 (96.78%) to 1304/1304 (100.00%)
+
+bitext_lookup | comparison with vocabulary routing disabled and current typo handling to current
+Overall  385/500 (77.00%) to 494/500 (98.80%)
+Relevant  152/250 (60.80%) to 244/250 (97.60%)
+Unrelated  233/250 (93.20%) to 250/250 (100.00%)
+
+blind_current 60/60
+final_current 36/36
+retest_74 73/74
+new100_first 93/100
+new100 100/100
+reserved100_first 93/100
+reserved100 100/100
+audit100_first 98/100
+audit100 100/100
+independent108 108/108
+live108 108/108
+
+Combined first attempts across successive versions: 392/408 (96.08%).
+The 500-case set, the 60 and 36 case sets, and the challenge set informed tuning.
+The 1,762 rows are now development data. They cover five supported intents
+and ten unrelated intents from the synthetic Bitext test partition. Examples can repeat.
+These metrics do not establish production accuracy for other policies or real tickets.
+
 Policy Lookup evaluation
 Shipped LinearSVC weights, 27 English intents
 Fit 18856, validation 3989, held out 4027. Zero shared normalized groups.

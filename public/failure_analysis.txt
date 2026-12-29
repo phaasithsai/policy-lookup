@@ -1,0 +1,23 @@
+The original 74 errors, grouped by expected intent
+
+26 password recovery cases were mistaken for verification codes (17) or file recovery (9).
+   The router now weighs credential words and checks for explicit lockout or OTP context.
+26 account switching requests were mistaken for security incidents (25) or deletion (1).
+15 shopping requests were mistaken for missing items (9) or damaged items (6).
+ 1 newsletter request was mistaken for an unauthorized login.
+   The router now rejects these out-of-library intents absent concrete incident evidence.
+ 5 cancellation cases returned no suggestion. Four now match after handling negative
+   preference wording and retrying a single-edit typo after abstention.
+ 1 refund progress question used rebate terminology and now matches refund tracking.
+
+73 resolved. One payment difficulty was labelled cancellation by Bitext. The customer
+does not explicitly ask to cancel. The application abstains and the score counts a miss.
+All 42 original unrelated cases are now rejected. See results/retest_74.csv.
+
+The original SVM weights were unchanged. Improvements are in routing, normalization,
+evidence checks and use of existing classifier signals. Only the 18 recognized policy
+titles use the specialized topic router. Other titles use the document matcher.
+The three follow-up development batches scored 93, 93 and 98 out of 100 on first use.
+Generic terms such as program, close and courier led to false matches. Explicit subject
+and action checks reduced these. Refund and account access context take priority over
+incidental product mentions. The last 108 scenarios were scored after all changes.

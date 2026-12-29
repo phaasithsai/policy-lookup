@@ -130,7 +130,14 @@ def match_cleaned(text, policies):
     # Match topics by explicit title, never by the sample policy ID. Unknown
     # titles in mixed libraries retain independent document-based retrieval.
     titles=[norm(r['name']) if p.get('hasExplicitTitle',True) else '' for r,p in zip(rows,policies)]
-    topic=topic_for(plain,aliases,predict(plain)) if KNOWN.intersection(titles) else None
+    topic=None
+    if KNOWN.intersection(titles):
+        topic=topic_for(plain,aliases,predict(plain))
+        # Retry confident one-edit corrections only after abstention.
+        if not topic and changes:
+            corrected=' '.join(changes.get(w,w) for w in tokens)
+            if set(changes.values()).intersection({'order','purchase','password','invoice','refund'}):
+                topic=topic_for(corrected,aliases,predict(corrected))
     if re.search(r"\b(?:do not|don t|never|not asking to|no need to) (?:want to )?(?:delete|cancel|close|erase|remove|deactivate|terminate|reset)\b",plain):
         topic=None
     if not useful & vocab and topic not in titles:

@@ -3,6 +3,7 @@
 !ml/
 !ml/*.py
 !ml/topics.txt
+!ml/intent_terms.json
 !ml/requirements.txt
 !web/
 !web/package*.json

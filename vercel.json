@@ -1,3 +1,56 @@
 {
-  "outputDirectory": "app"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm --prefix web ci --include=dev --include=optional --no-fund --no-audit && npm run build && node scripts/vercel-assets.cjs",
+  "outputDirectory": "web/out",
+  "functions": {
+    "api/policy.py": {
+      "excludeFiles": "{node_modules/**,web/**,public/**,fixtures/**,tests/**,ml/vendor/**,ml/test_*.py,app/lib/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/lookup",
+      "destination": "/api/policy?endpoint=lookup"
+    },
+    {
+      "source": "/api/report",
+      "destination": "/api/policy?endpoint=report"
+    },
+    {
+      "source": "/api/case",
+      "destination": "/api/policy?endpoint=case"
+    },
+    {
+      "source": "/healthz",
+      "destination": "/api/policy?endpoint=healthz"
+    },
+    {
+      "source": "/extension.zip",
+      "destination": "/api/policy?endpoint=extension.zip"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
 }

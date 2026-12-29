@@ -1,0 +1,109 @@
+query,expected_id
+[11:15] Customer: My parcel is 80 minutes late today,ORD-101
+The courier is late with our office lunches,ORD-101
+Our order is overdue and the status is still in transit,ORD-101
+My grocery bag has a missing item from the receipt,ORD-102
+One item was left out when the shop packed my order,ORD-102
+Some of the items were missing when I opened the parcel,ORD-102
+The coffee cups arrived shattered in their packaging,ORD-103
+The parcel had a broken toy inside,ORD-103
+A cracked vase was found inside the shipping box,ORD-103
+Please cancel my purchase of the winter coat,ORD-104
+Stop my order before it is dispatched tomorrow,ORD-104
+Can you cancel the order for the wrong shoe size?,ORD-104
+I got charged twice for the same streaming bill,ORD-105
+The statement lists two charges for the same meal,ORD-105
+My ticket shows a duplicate payment from this morning,ORD-105
+When will the pending refund for my flight clear?,ORD-106
+Can you check the status of my refund for a jacket?,ORD-106
+Has the reimbursement you issued reached the bank?,ORD-106
+My package was marked delivered but I did not receive it,ORD-107
+I never got the order that was marked delivered on Sunday,ORD-107
+The parcel never arrived at the hotel reception,ORD-107
+Please send a copy of my invoice for the rental car,ORD-108
+Where can I download a tax invoice for this reservation?,ORD-108
+I need the receipt for my office lunch yesterday,ORD-108
+I need to recover my forgotten password for the store,ACC-201
+I lost the PIN code for my customer profile,ACC-201
+How can I reset the password on my personal account?,ACC-201
+My profile is locked after I got the password wrong,ACC-202
+I got locked out after too many failed attempts today,ACC-202
+The app says my account is blocked following login failures,ACC-202
+I never received the OTP requested at noon,ACC-203
+There is no verification code in my SMS inbox,ACC-203
+The one time code has not arrived after ten minutes,ACC-203
+Someone else logged in with my details this weekend,ACC-204
+I saw an unauthorized login from a new country,ACC-204
+My account shows a suspicious login at midnight,ACC-204
+Erase my customer profile from your service permanently,ACC-205
+How do I close my account after leaving the service?,ACC-205
+I would like to permanently delete this account,ACC-205
+I cannot connect to the company VPN from my hotel,IT-301
+The VPN is down after I restarted my desktop,IT-301
+The remote tunnel will not connect on my work PC,IT-301
+The lab printer is offline and no pages come out,IT-302
+Three reports are stuck in my print queue,IT-302
+Why is the printer not responding on the second floor?,IT-302
+Mail is stuck in the outgoing mailbox this afternoon,IT-303
+Every email to my manager bounces back as undeliverable,IT-303
+I cannot send email because of a full mailbox,IT-303
+Can IT install a drawing application for the design team?,IT-304
+I need approval to install new software for payroll,IT-304
+Please install a reporting tool on my computer,IT-304
+Can we restore a file I deleted from the company drive?,IT-305
+I accidentally deleted my folder of expense receipts,IT-305
+I need help recovering a deleted document from yesterday,IT-305
+How do I switch to my company profile from personal?,
+I am shopping for school supplies on your website,
+Can I sign up for your store newsletter?,
+Can I use a prepaid debit card to pay?,
+Can I change the shipping address after paying?,
+I need to correct my surname on my profile,
+How much do you charge as a cancellation fee?,
+I need to change the quantity from five to eight,
+Is there a refund policy for advance bookings?,
+What are the available shipping methods for Canada?,
+Can you connect me to a human agent now?,
+I would like to unsubscribe from marketing updates,
+Where can I open a new customer account?,
+Can I ask for a refund on a product I no longer want?,
+How can I change the address on my invoice?,
+Please update my stored card details,
+Can I add extra packaging to this order?,
+Can I order a second copy of this book?,
+What is my reward points balance?,
+How do I apply a discount coupon to the cart?,
+My promotional code expired before checkout,
+Can I extend my free trial for another week?,
+Is there a minimum spend for free delivery?,
+Which store is closest to the train station?,
+I need to change my phone number for the account,
+Can I pause my subscription during vacation?,
+I want to leave a review of my purchase,
+My gift voucher has an invalid code,
+When do you close the ticket counter?,
+How do I apply for the internship program?,
+Do not erase my profile please,
+Please do not cancel my delivery order,
+Do not reset my account password yet,
+The webcam on my laptop has stopped working,
+I need a new keyboard because this one is broken,
+My phone battery is swollen,
+The mouse disconnects from Bluetooth repeatedly,
+Can you help me reset the password for the router?,
+How can I improve my home wifi speed?,
+Is there a spare desk available in the office?,
+What time does the library open tomorrow morning?,
+Can I book a training session for our department?,
+Where can I find the visitor parking area?,
+Could I see a menu for the staff restaurant?,
+How do I request annual leave?,
+How do I report a leaking water cooler?,
+Is it going to snow in the mountains?,
+How do I get tickets to the football game?,
+Who won the chess tournament?,
+Can you suggest a book for my holiday?,
+I need a list of vegetarian lunch ideas,
+Please translate good evening into Spanish,
+Many thanks for your quick assistance,
+I have no further questions for now,

@@ -1,5 +1,6 @@
 """Learn topic ranking and when to abstain. No uploaded data enters these models."""
 from pathlib import Path
+import json
 import re
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer, ENGLISH_STOP_WORDS
@@ -83,7 +84,7 @@ OUTSIDE={'change_order','change_shipping_address','check_cancellation_fee',
          'edit_account','newsletter_subscription','set_up_shipping_address','switch_account',
          'contact_human_agent','place_order'}
 
-def topic_for(text,aliases,intent=None):
+def base_topic(text,aliases,intent=None):
     if intent in OUTSIDE and re.search(r'\b(change|edit|modify|update|newsletter|fee|fees|options|methods|policy|address|quantity|create|switch|agent|place|subscribe|add|shipping|payment methods)\b',text):
         return None
     if intent=='cancel_order' and not re.search(r'\b(orders?|purchase|shipment|delivery)\b',text):
@@ -122,3 +123,82 @@ def topic_for(text,aliases,intent=None):
         if expanded==label and confidence>=0:
             return label.casefold()
     return None
+
+VOCAB = json.loads(Path(__file__).with_name('intent_terms.json').read_text(encoding='utf8'))['terms']
+INTENT_TERMS = {k: frozenset(v) for k,v in VOCAB.items()}
+BRIDGED_TOPICS = {v[0] for v in BRIDGE.values()}
+PREFIXES = ('canc','acoun','accou','pass','pwd','invoic','reimburs','refund','bill')
+CONFLICTS = set('wifi router modem hardware incorrect wrong dispute update change edit error gift card subscription'.split())
+
+
+def previous_topic(text, aliases, intent=None):
+    tokens = set(text.split())
+    result = base_topic(text, aliases, intent)
+    if result and result not in BRIDGED_TOPICS:
+        return result
+    evidence = INTENT_TERMS.get(intent, frozenset()) & tokens
+    if intent in OUTSIDE and (evidence or intent == 'check_refund_policy'):
+        return None
+    if intent in BRIDGE and not tokens.intersection(CONFLICTS):
+        if evidence or any(t.startswith(PREFIXES) for t in tokens):
+            return BRIDGE[intent][0]
+    return result
+
+
+def route_topic(text, aliases, intent=None):
+    # Prefer explicit descriptions of the incident over generic object words.
+    if re.search(r'\b(newsletter|unsubscribe|marketing messages|leave (?:a )?review|rate (?:my |the )?courier|shop for|buying|purchasing)\b', text):
+        return None
+    if re.search(r'\b(?:request|want|need|apply for|get) (?:a |an )?(?:new )?refund\b',text) and not re.search(
+            r'\b(status|pending|already|waiting|initiated|issued|track)\b',text):
+        return None
+    if 'unauthorized login unknown device' in aliases:
+        return 'unauthorized login'
+    if re.search(r'\b(?:keyboard|headphones?|mouse|monitor|battery|screen|microphone|projector)\b',text) and not re.search(
+            r'\b(arrived|shipment|delivery|package|delivered|parcel|order|box|vpn|printer|refund|invoice|payment|charged|reimbursement)\b',text):
+        return None
+    if re.search(r'\b(?:account|profile|login|sign in|attempts?)\b',text) and re.search(r'\b(locked|blocked|lockout|unlock|frozen)\b',text):
+        return 'account lockout'
+    if re.search(r'\b(verification|otp|one time|sms)\b',text) and re.search(r'\b(missing|arrived|received|resend|never|no|waiting|hasn t|didn t)\b',text):
+        return 'verification code missing'
+    if re.search(r'\b(arrived|shipment|delivery|package|delivered|parcel|box|contents)\b',text) and re.search(
+            r'\b(shattered|cracked|smashed|broken|damaged|crushed|in pieces)\b',text):
+        return 'damaged item'
+    if re.search(r'\b(items?|part|bag|contents|some|half)\b',text) and re.search(r'\b(missing|left out|short|omitted)\b',text):
+        return 'missing items'
+    if re.search(r'\b(refund|reimbursement|rebate)\b',text) and re.search(
+            r'\b(how far|pending|track|status|started|still waiting|issued|initiated|credited)\b',text) and 'policy' not in text:
+        return 'refund tracking'
+    # A confidently classified out-of-library action should not turn into
+    # an incident merely because the query mentions a product or profile.
+    if intent in {'switch_account', 'place_order', 'newsletter_subscription'}:
+        if not re.search(r'\b(missing|damaged|broken|hacked|unfamiliar|suspicious|locked|charged|stolen|unauthorized)\b', text):
+            return None
+    if intent == 'recover_password' and re.search(r'\b(pin|pass|password|pwd|passcode|access key|key)\b', text):
+        if not re.search(r'\b(otp|one time|verification|router|wifi|modem|wireless|bank|card|atm|file|folder|document)\b', text):
+            return 'password reset'
+    if intent == 'track_refund' and re.search(r'\b(rebate|compensation|restitution|reimbursement)\b', text):
+        return 'refund tracking'
+    if intent == 'cancel_order' and re.search(r'\b(dont|don t|do not|no longer) want (?:my |the |this |that )?(order|purchase)\b',text):
+        return 'order cancellation'
+    return previous_topic(text, aliases, intent)
+
+# A single word like "close" or "program" is not sufficient evidence.
+REQUIRED = {
+    'account deletion': r'account\w*|accou\w*|acount\w*|profile\w*|data|privacy|user|membership',
+    'software installation': r'install\w*|software|setup|set up|app|application|computer|workstation|laptop',
+    'email delivery failure': r'bounc\w*|fail\w*|return\w*|reject\w*|stuck|outbox|mailbox|undeliver\w*|outgoing|error|cannot|can t|not|unable',
+    'delayed delivery': r'late|delay\w*|behind|overdue|transit|waiting|waited|eta|past|hours?|minutes?|slow',
+}
+
+def topic_for(text, aliases, intent=None):
+    if re.search(r'\b(delivery|package|order|parcel|shipment)\b',text) and re.search(
+            r'\b(?:never|did not|didn t|haven t|not) (?:get|got|receive|received|arrived?)\b',text):
+        return 'missing delivery'
+    if re.search(r'\b(overdue|late|delayed)\b',text) and re.search(
+            r'\b(courier|parcel|delivery|order|transit|shipment|driver|package)\b',text):
+        return 'delayed delivery'
+    label=route_topic(text,aliases,intent)
+    if label in REQUIRED and not re.search(r'\b(?:'+REQUIRED[label]+r')\b',text):
+        return None
+    return label

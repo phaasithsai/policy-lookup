@@ -1,0 +1,8 @@
+/api/*.js
+/api/ticket/
+/public/
+/tests/
+/fixtures/
+/ml/vendor/
+/web/.next/
+/web/out/

@@ -51,15 +51,50 @@ record. Abstain means the classifier withheld a hint. Policy retrieval can still
 results/per_intent.csv gives forced-choice precision, recall, F1 and support.
 results/policy_predictions.csv checks the first policy, status and verbatim resolution
 where applicable. Review denotes a suggestion. See both *_errors.csv files for failures.
-Only the 24 challenge cases are new generalization checks. No challenge-based tuning was done.
 
-Run from the project root with the dependencies in ml/requirements.txt:
+5. Lookup model and additional evaluations
+training/topics.txt is synthetic topic training data prepared for this project.
+The linear SVM ranks known titles and logistic regression filters weak suggestions.
+Training runs from ml/topics.txt on startup. Custom titles retain document similarity search.
+training/intent_terms.json was learned from fit.csv only, using minimum document count 3,
+term length 3 and intent share at least 55%. Bitext attribution and license above apply.
+The vocabulary supplements the original intent weights. Exact matches take priority.
+results/model_selection.csv compares the development candidates on the 24 challenge cases.
+testing/blind.csv and final.csv are 60 and 36 additional synthetic development cases.
+Earlier snapshots have baseline, round1 or round2 in the filename.
+testing/bitext_lookup.csv contains 500 development queries. testing/bitext_fresh.csv holds
+the remaining 1762 records for the same 15 intents. Labels map from dataset intents as
+specified in ml/check_lookup.py. Empty expected_id means reject for these two sets.
+The two sets use distinct record numbers. Repeated wording is possible.
+results/previous_1762.csv and fresh_current.csv compare the previous and latest versions.
+The previously reserved Bitext rows now count as development cases after error analysis.
+The following manually written synthetic tests use the 18 fictional policies.
+new100, reserved100 and audit100 informed tuning. Files ending in _first preserve
+their first-run results. One reserved100 example also appeared in the Bitext corpus.
+independent108 was written after the last routing change. No normalized query equals
+any previous test or training query. Concepts and phrases can still overlap.
+live108 is the same set verified through the local API. Do not count it twice.
+The samples were written by the same assistant that adjusted the routing rules.
+Results are diagnostic and cannot establish a 99% success rate on customer traffic.
+previous_74.csv and retest_74.csv preserve the original errors and their new predictions.
+Read failure_analysis.txt for causes and limitations.
+results/bitext_baseline.csv and bitext_lookup.csv compare the 500 development queries.
+Both error files include the query, expected and returned ID, source record and status.
+All Bitext-derived CSVs carry the same license as the original. No user uploads are included.
+
+Reproduce in order from the project root with ml/requirements.txt installed
+python -B ml/learn_terms.py
+python -B ml/select_ranker.py
+python -B ml/check_lookup.py
 python -B ml/verify_accuracy.py
+python -B ml/archive_results.py
 python -B -m unittest discover -s ml
-node tests/lookup-live.js  (requires local service on port 3000)
-Training implementation: ml/train_intent.py
-Scoring implementation: ml/desk.py and ml/normalization.py
-Python 3.12.10, scikit-learn 1.8.0, numpy 2.5.5
-app/js/intent-weights.js SHA-256: cd1cb87c714ffabeaabba3024b6f7141666397b8a24f098bb444b4a6a6d36008
-ml/desk.py SHA-256: 178c8db027d6c7c91eef2993df7e582196d2e5738b9d183bf2906e97a558ae5c
-ml/normalization.py SHA-256: 58d7e361c3fd44783df2f999d0d62699b70bf9615431afe85d0c37267ec51468
+node tests/lookup-live.js (with the local service running)
+
+Model and implementation SHA-256
+2452b96f49740da486a134e415c674f4641a2dc17b410481a40bccf64d664a37  ml/desk.py
+f4c2c2539189a71a1cd9ff1f2d63d26c12881864c725568b2f7e31c65a922a7d  ml/normalization.py
+56d5ec1d62068cb24f3b960d23aa3f68ddabfecc44e25df9b7d754964d53f582  ml/ranking.py
+f97a18a8ea80cfe13e6772f3786313f79aa5f7be9fa4ba49e3c46c441a5fec15  ml/intent_terms.json
+5f9fabad8f926e3d8d4ab5b31d65355a16364d6ed3e46fba84d80c625f957e73  ml/topics.txt
+cd1cb87c714ffabeaabba3024b6f7141666397b8a24f098bb444b4a6a6d36008  app/js/intent-weights.js

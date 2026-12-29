@@ -1,0 +1,109 @@
+﻿query,expected_id,actual_id,status,passed,provenance,record_number,intent,verified_via_api
+[11:15] Customer: My parcel is 80 minutes late today,ORD-101,ORD-101,review,True,Synthetic Policy Lookup case,,,True
+The courier is late with our office lunches,ORD-101,ORD-101,review,True,Synthetic Policy Lookup case,,,True
+Our order is overdue and the status is still in transit,ORD-101,ORD-101,review,True,Synthetic Policy Lookup case,,,True
+My grocery bag has a missing item from the receipt,ORD-102,ORD-102,review,True,Synthetic Policy Lookup case,,,True
+One item was left out when the shop packed my order,ORD-102,ORD-102,review,True,Synthetic Policy Lookup case,,,True
+Some of the items were missing when I opened the parcel,ORD-102,ORD-102,review,True,Synthetic Policy Lookup case,,,True
+The coffee cups arrived shattered in their packaging,ORD-103,ORD-103,review,True,Synthetic Policy Lookup case,,,True
+The parcel had a broken toy inside,ORD-103,ORD-103,review,True,Synthetic Policy Lookup case,,,True
+A cracked vase was found inside the shipping box,ORD-103,ORD-103,review,True,Synthetic Policy Lookup case,,,True
+Please cancel my purchase of the winter coat,ORD-104,ORD-104,review,True,Synthetic Policy Lookup case,,,True
+Stop my order before it is dispatched tomorrow,ORD-104,ORD-104,review,True,Synthetic Policy Lookup case,,,True
+Can you cancel the order for the wrong shoe size?,ORD-104,ORD-104,review,True,Synthetic Policy Lookup case,,,True
+I got charged twice for the same streaming bill,ORD-105,ORD-105,review,True,Synthetic Policy Lookup case,,,True
+The statement lists two charges for the same meal,ORD-105,ORD-105,review,True,Synthetic Policy Lookup case,,,True
+My ticket shows a duplicate payment from this morning,ORD-105,ORD-105,review,True,Synthetic Policy Lookup case,,,True
+When will the pending refund for my flight clear?,ORD-106,ORD-106,review,True,Synthetic Policy Lookup case,,,True
+Can you check the status of my refund for a jacket?,ORD-106,ORD-106,review,True,Synthetic Policy Lookup case,,,True
+Has the reimbursement you issued reached the bank?,ORD-106,ORD-106,review,True,Synthetic Policy Lookup case,,,True
+My package was marked delivered but I did not receive it,ORD-107,ORD-107,review,True,Synthetic Policy Lookup case,,,True
+I never got the order that was marked delivered on Sunday,ORD-107,ORD-107,review,True,Synthetic Policy Lookup case,,,True
+The parcel never arrived at the hotel reception,ORD-107,ORD-107,review,True,Synthetic Policy Lookup case,,,True
+Please send a copy of my invoice for the rental car,ORD-108,ORD-108,review,True,Synthetic Policy Lookup case,,,True
+Where can I download a tax invoice for this reservation?,ORD-108,ORD-108,review,True,Synthetic Policy Lookup case,,,True
+I need the receipt for my office lunch yesterday,ORD-108,ORD-108,review,True,Synthetic Policy Lookup case,,,True
+I need to recover my forgotten password for the store,ACC-201,ACC-201,review,True,Synthetic Policy Lookup case,,,True
+I lost the PIN code for my customer profile,ACC-201,ACC-201,review,True,Synthetic Policy Lookup case,,,True
+How can I reset the password on my personal account?,ACC-201,ACC-201,review,True,Synthetic Policy Lookup case,,,True
+My profile is locked after I got the password wrong,ACC-202,ACC-202,review,True,Synthetic Policy Lookup case,,,True
+I got locked out after too many failed attempts today,ACC-202,ACC-202,review,True,Synthetic Policy Lookup case,,,True
+The app says my account is blocked following login failures,ACC-202,ACC-202,review,True,Synthetic Policy Lookup case,,,True
+I never received the OTP requested at noon,ACC-203,ACC-203,review,True,Synthetic Policy Lookup case,,,True
+There is no verification code in my SMS inbox,ACC-203,ACC-203,review,True,Synthetic Policy Lookup case,,,True
+The one time code has not arrived after ten minutes,ACC-203,ACC-203,review,True,Synthetic Policy Lookup case,,,True
+Someone else logged in with my details this weekend,ACC-204,ACC-204,review,True,Synthetic Policy Lookup case,,,True
+I saw an unauthorized login from a new country,ACC-204,ACC-204,review,True,Synthetic Policy Lookup case,,,True
+My account shows a suspicious login at midnight,ACC-204,ACC-204,review,True,Synthetic Policy Lookup case,,,True
+Erase my customer profile from your service permanently,ACC-205,ACC-205,review,True,Synthetic Policy Lookup case,,,True
+How do I close my account after leaving the service?,ACC-205,ACC-205,review,True,Synthetic Policy Lookup case,,,True
+I would like to permanently delete this account,ACC-205,ACC-205,review,True,Synthetic Policy Lookup case,,,True
+I cannot connect to the company VPN from my hotel,IT-301,IT-301,review,True,Synthetic Policy Lookup case,,,True
+The VPN is down after I restarted my desktop,IT-301,IT-301,review,True,Synthetic Policy Lookup case,,,True
+The remote tunnel will not connect on my work PC,IT-301,IT-301,review,True,Synthetic Policy Lookup case,,,True
+The lab printer is offline and no pages come out,IT-302,IT-302,review,True,Synthetic Policy Lookup case,,,True
+Three reports are stuck in my print queue,IT-302,IT-302,review,True,Synthetic Policy Lookup case,,,True
+Why is the printer not responding on the second floor?,IT-302,IT-302,review,True,Synthetic Policy Lookup case,,,True
+Mail is stuck in the outgoing mailbox this afternoon,IT-303,IT-303,review,True,Synthetic Policy Lookup case,,,True
+Every email to my manager bounces back as undeliverable,IT-303,IT-303,review,True,Synthetic Policy Lookup case,,,True
+I cannot send email because of a full mailbox,IT-303,IT-303,review,True,Synthetic Policy Lookup case,,,True
+Can IT install a drawing application for the design team?,IT-304,IT-304,review,True,Synthetic Policy Lookup case,,,True
+I need approval to install new software for payroll,IT-304,IT-304,review,True,Synthetic Policy Lookup case,,,True
+Please install a reporting tool on my computer,IT-304,IT-304,review,True,Synthetic Policy Lookup case,,,True
+Can we restore a file I deleted from the company drive?,IT-305,IT-305,review,True,Synthetic Policy Lookup case,,,True
+I accidentally deleted my folder of expense receipts,IT-305,IT-305,review,True,Synthetic Policy Lookup case,,,True
+I need help recovering a deleted document from yesterday,IT-305,IT-305,review,True,Synthetic Policy Lookup case,,,True
+How do I switch to my company profile from personal?,,,none,True,Synthetic Policy Lookup case,,,True
+I am shopping for school supplies on your website,,,none,True,Synthetic Policy Lookup case,,,True
+Can I sign up for your store newsletter?,,,none,True,Synthetic Policy Lookup case,,,True
+Can I use a prepaid debit card to pay?,,,none,True,Synthetic Policy Lookup case,,,True
+Can I change the shipping address after paying?,,,none,True,Synthetic Policy Lookup case,,,True
+I need to correct my surname on my profile,,,none,True,Synthetic Policy Lookup case,,,True
+How much do you charge as a cancellation fee?,,,none,True,Synthetic Policy Lookup case,,,True
+I need to change the quantity from five to eight,,,none,True,Synthetic Policy Lookup case,,,True
+Is there a refund policy for advance bookings?,,,none,True,Synthetic Policy Lookup case,,,True
+What are the available shipping methods for Canada?,,,none,True,Synthetic Policy Lookup case,,,True
+Can you connect me to a human agent now?,,,none,True,Synthetic Policy Lookup case,,,True
+I would like to unsubscribe from marketing updates,,,none,True,Synthetic Policy Lookup case,,,True
+Where can I open a new customer account?,,,none,True,Synthetic Policy Lookup case,,,True
+Can I ask for a refund on a product I no longer want?,,,none,True,Synthetic Policy Lookup case,,,True
+How can I change the address on my invoice?,,,none,True,Synthetic Policy Lookup case,,,True
+Please update my stored card details,,,none,True,Synthetic Policy Lookup case,,,True
+Can I add extra packaging to this order?,,,none,True,Synthetic Policy Lookup case,,,True
+Can I order a second copy of this book?,,,none,True,Synthetic Policy Lookup case,,,True
+What is my reward points balance?,,,none,True,Synthetic Policy Lookup case,,,True
+How do I apply a discount coupon to the cart?,,,none,True,Synthetic Policy Lookup case,,,True
+My promotional code expired before checkout,,,none,True,Synthetic Policy Lookup case,,,True
+Can I extend my free trial for another week?,,,none,True,Synthetic Policy Lookup case,,,True
+Is there a minimum spend for free delivery?,,,none,True,Synthetic Policy Lookup case,,,True
+Which store is closest to the train station?,,,none,True,Synthetic Policy Lookup case,,,True
+I need to change my phone number for the account,,,none,True,Synthetic Policy Lookup case,,,True
+Can I pause my subscription during vacation?,,,none,True,Synthetic Policy Lookup case,,,True
+I want to leave a review of my purchase,,,none,True,Synthetic Policy Lookup case,,,True
+My gift voucher has an invalid code,,,none,True,Synthetic Policy Lookup case,,,True
+When do you close the ticket counter?,,,none,True,Synthetic Policy Lookup case,,,True
+How do I apply for the internship program?,,,none,True,Synthetic Policy Lookup case,,,True
+Do not erase my profile please,,,none,True,Synthetic Policy Lookup case,,,True
+Please do not cancel my delivery order,,,none,True,Synthetic Policy Lookup case,,,True
+Do not reset my account password yet,,,none,True,Synthetic Policy Lookup case,,,True
+The webcam on my laptop has stopped working,,,none,True,Synthetic Policy Lookup case,,,True
+I need a new keyboard because this one is broken,,,none,True,Synthetic Policy Lookup case,,,True
+My phone battery is swollen,,,none,True,Synthetic Policy Lookup case,,,True
+The mouse disconnects from Bluetooth repeatedly,,,none,True,Synthetic Policy Lookup case,,,True
+Can you help me reset the password for the router?,,,none,True,Synthetic Policy Lookup case,,,True
+How can I improve my home wifi speed?,,,none,True,Synthetic Policy Lookup case,,,True
+Is there a spare desk available in the office?,,,none,True,Synthetic Policy Lookup case,,,True
+What time does the library open tomorrow morning?,,,none,True,Synthetic Policy Lookup case,,,True
+Can I book a training session for our department?,,,none,True,Synthetic Policy Lookup case,,,True
+Where can I find the visitor parking area?,,,none,True,Synthetic Policy Lookup case,,,True
+Could I see a menu for the staff restaurant?,,,none,True,Synthetic Policy Lookup case,,,True
+How do I request annual leave?,,,none,True,Synthetic Policy Lookup case,,,True
+How do I report a leaking water cooler?,,,none,True,Synthetic Policy Lookup case,,,True
+Is it going to snow in the mountains?,,,none,True,Synthetic Policy Lookup case,,,True
+How do I get tickets to the football game?,,,none,True,Synthetic Policy Lookup case,,,True
+Who won the chess tournament?,,,none,True,Synthetic Policy Lookup case,,,True
+Can you suggest a book for my holiday?,,,none,True,Synthetic Policy Lookup case,,,True
+I need a list of vegetarian lunch ideas,,,none,True,Synthetic Policy Lookup case,,,True
+Please translate good evening into Spanish,,,none,True,Synthetic Policy Lookup case,,,True
+Many thanks for your quick assistance,,,none,True,Synthetic Policy Lookup case,,,True
+I have no further questions for now,,,none,True,Synthetic Policy Lookup case,,,True
