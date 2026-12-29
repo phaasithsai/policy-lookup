@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "Support policy prototype",
   "scripts": {
-    "start": "node server.js",
-    "build": "node -e \"console.log('Build ready')\"",
+    "start": "python ml/desk.py",
+    "start:legacy": "node server.js",
+    "build": "npm --prefix web run build",
     "ml:serve": "python ml/policy_ml.py --serve",
-    "test": "node tests/matcher.test.js && node tests/docx-parser.test.js",
+    "test": "node tests/matcher.test.js && node tests/docx-parser.test.js && node tests/support-intent.test.js && python ml/test_desk.py",
     "test:portal": "node tests/portal.test.js"
   },
   "keywords": [

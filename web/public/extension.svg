@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 212" fill="none">
+  <defs>
+    <linearGradient id="teal" x2=".65" y2="1"><stop stop-color="#32c8b1"/><stop offset="1" stop-color="#09897f"/></linearGradient>
+    <filter id="soft" x="-50%" width="200%" y="-60%" height="240%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#1c696b" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="400" height="212" rx="14" fill="#eaf8f7"/>
+  <circle cx="197" cy="109" r="96" fill="#d6f2ee"/>
+  <g filter="url(#soft)">
+    <rect x="75" y="32" width="250" height="146" rx="13" fill="#fff" stroke="#b1dfdc"/>
+    <path d="M75 62h250" stroke="#d2e8eb"/>
+    <g fill="#92c9c5"><circle cx="92" cy="47" r="3.3"/><circle cx="103" cy="47" r="3.3"/><circle cx="114" cy="47" r="3.3"/></g>
+    <rect x="131" y="40" width="122" height="14" rx="7" fill="#eaf5f6"/>
+    <circle cx="307" cy="47" r="7" fill="#b5dcdb"/>
+    <rect x="90" y="78" width="52" height="83" rx="6" fill="#e7f5f5"/>
+    <g stroke-linecap="round" stroke-width="6" stroke="#e1eeef"><path d="M160 85h73M160 99h48M160 131h49M160 145h88"/></g>
+    <path d="M160 115h65" stroke-linecap="round" stroke-width="10" stroke="#a4e4d9"/>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="229" y="70" width="89" height="84" rx="10" fill="white" stroke="#a5ded7"/>
+    <path d="M239 87h65M239 111h65M239 135h65" stroke="#e0eeef" stroke-width="8" stroke-linecap="round"/>
+    <rect x="248" y="20" width="55" height="55" rx="15" fill="url(#teal)" stroke="white" stroke-width="2.5"/>
+    <path d="M262 38h9c-2-9 11-9 9 0h8v8c9-2 9 11 0 9v7h-9c2-9-10-9-8 0h-9v-9c9 2 9-10 0-8z" fill="white" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <path d="m260 60-26 17 12 2-7 13 7 3 7-13 8 8z" fill="#252644" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="309" cy="145" r="16" fill="#0c9d8b" stroke="white" stroke-width="3"/>
+  <path d="m303 145 4 4 8-9" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,16 @@
+Policy Lookup evaluation
+Shipped LinearSVC weights, 27 English intents
+Fit 18856, validation 3989, held out 4027. Zero shared normalized groups.
+Forced top choice accuracy 4023/4027 (99.9007%), macro F1 0.998957.
+Runtime intent hint coverage 4018/4027 (99.78%), abstentions 9.
+Correct accepted hints 4015/4018 (99.93%). Correct across all rows 99.70%.
+The matcher can still retrieve a policy when the hint abstains.
+
+Policy lookup with 18 fictional policies. Checks status, first policy and stored wording where applicable.
+regression 20/20 (100.00%)
+paraphrase 19/19 (100.00%)
+exact 54/54 (100.00%)
+challenge 24/24 (100.00%)
+challenge-positive 18/18 (100.00%)
+challenge-unrelated 6/6 (100.00%)
+The final two lines break down the challenge set. Development tests and artificial cases do not measure real customer accuracy. Similar templates can occur across Bitext splits.

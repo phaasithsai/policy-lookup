@@ -1,0 +1,37 @@
+query,expected_id
+The pizza should have been here ages ago and is now very late,ORD-101
+One bottle was omitted from my delivery,ORD-102
+I received a crushed box with broken contents,ORD-103
+Can you void this purchase before dispatch?,ORD-104
+The store deducted the amount from my card two times,ORD-105
+Can you check the progress of my pending reimbursement?,ORD-106
+There is nothing here despite the parcel being marked delivered,ORD-107
+Can I have a receipt for my last transaction?,ORD-108
+My forgotten password needs resetting,ACC-201
+The system locked me out after multiple tries,ACC-202
+The one time verification number has not arrived,ACC-203
+My login history mentions a device I have never used,ACC-204
+Please erase my personal account permanently,ACC-205
+The corporate remote tunnel stopped working this morning,IT-301
+My document is stuck in the printer queue,IT-302
+The recipients never get my mail and it bounces back,IT-303
+Who can help install a graphics program on this PC?,IT-304
+How can I get back a file I deleted in error?,IT-305
+Bluetooth headphones drop their connection,
+My webcam is not working in video calls,
+This laptop is overheating,
+The phone screen went dark,
+Can you change the company name on an invoice?,
+Where can I update my payment details?,
+I was charged the wrong amount,
+I want to add another item to a purchase,
+Is the order on the way?,
+Can I upgrade to express shipping?,
+My promo code has expired,
+Can I add another user to my account?,
+I want to reset my router,
+I need to change the billing address,
+How do I place an order online?,
+Please do not delete my account,
+Can you recommend a restaurant?,
+I want to speak with a supervisor,

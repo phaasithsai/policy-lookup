@@ -1,0 +1,5 @@
+﻿record_number,expected,forced,runtime,provenance
+1240,change_order,delete_account,abstain,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/)
+1927,change_order,place_order,place_order,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/)
+15926,get_refund,track_refund,track_refund,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/)
+25117,track_order,delivery_period,delivery_period,Modified by Policy Lookup from Bitext (CDLA-Sharing-1.0 https://cdla.dev/sharing-1-0/)

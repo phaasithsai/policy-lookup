@@ -1,6 +1,13 @@
 const PolicyEngine = (function () {
   'use strict';
 
+  const intentModel = typeof module !== 'undefined' ? require('./support-intent.js')
+    : typeof SupportIntent !== 'undefined' ? SupportIntent : null;
+
+  function containsPhrase(text, phrase) {
+    return !!phrase && (' ' + text + ' ').includes(' ' + phrase + ' ');
+  }
+
   const COMMON_MISSPELLINGS = {
     passwrod: 'password', passord: 'password', pasword: 'password', psswrd: 'password',
     locekd: 'locked', lokced: 'locked', loced: 'locked',
@@ -123,12 +130,16 @@ const PolicyEngine = (function () {
     const b = normalize(textB);
 
     const ALLOW_WORDS = ['approve', 'approved', 'eligible', 'allow', 'allowed', 'grant', 'reimburse', 'reimbursable', 'valid', 'issue refund', 'process replacement'];
-    const DENY_WORDS = ['deny', 'denied', 'ineligible', 'disallow', 'disallowed', 'reject', 'rejected', 'prohibit', 'forbidden', 'no refund', 'non refundable', 'not eligible', 'not permitted'];
+    const DENY_WORDS = ['deny', 'denied', 'ineligible', 'disallow', 'disallowed', 'reject', 'rejected', 'prohibit', 'forbidden', 'no refund', 'non refundable', 'not eligible', 'not permitted', 'not allowed', 'not approved', 'not valid', 'not reimbursable'];
 
-    const aAllows = ALLOW_WORDS.some(w => a.includes(w));
-    const aDenies = DENY_WORDS.some(w => a.includes(w));
-    const bAllows = ALLOW_WORDS.some(w => b.includes(w));
-    const bDenies = DENY_WORDS.some(w => b.includes(w));
+    const allows = text => {
+      const positive = text.replace(/\bnot (eligible|allowed|approved|valid|reimbursable)\b/g, ' ');
+      return ALLOW_WORDS.some(w => containsPhrase(positive, w));
+    };
+    const aAllows = allows(a);
+    const aDenies = DENY_WORDS.some(w => containsPhrase(a, w));
+    const bAllows = allows(b);
+    const bDenies = DENY_WORDS.some(w => containsPhrase(b, w));
 
     return (aAllows && bDenies) || (aDenies && bAllows);
   }
@@ -150,7 +161,7 @@ const PolicyEngine = (function () {
         return { text: item, status: 'NOT_SATISFIED' };
       }
 
-      const matchCount = words.filter(w => normTicket.includes(w)).length;
+      const matchCount = words.filter(w => containsPhrase(normTicket, w)).length;
       if (matchCount >= Math.min(2, words.length)) {
         return { text: item, status: 'SUPPORTED' };
       }
@@ -159,7 +170,8 @@ const PolicyEngine = (function () {
     });
   }
 
-  function matchTicket(ticket, policies) {
+  function matchTicket(ticket, policies, { useIntent = true } = {}) {
+    if (Array.isArray(policies)) policies = policies.filter(p => p && typeof p === 'object');
     if (!ticket || (!ticket.title && !ticket.description && !(ticket.getConsolidatedText && ticket.getConsolidatedText()))) {
       return {
         matched: false,
@@ -211,18 +223,20 @@ const PolicyEngine = (function () {
 
     const hasContradiction = (hasWorkingAssert && hasFailureAssert) || tokenContradiction;
 
+    const query = expandTokens(normalize(fullText));
+    const intent = useIntent && intentModel ? intentModel.forRanking(query) : null;
+
     // Index policies into TF-IDF vector space
     let tfidfResults = [];
     if (typeof TfIdfEngine !== 'undefined') {
       const index = new TfIdfEngine.TfIdfIndex();
       policies.forEach((p, idx) => {
-        const pid = p.internalReference || p.id || p.policyId || `POLICY_ITEM_${idx}`;
-        if (!p || !pid) return;
-        const docText = `${p.name || p.title || ''} ${p.category || ''} ${p.conditions || ''} ${p.exceptions || ''} ${p.resolution || ''} ${(p.keywords || []).join(' ')} ${p.mainText || ''}`;
-        index.addDocument(pid, docText, p);
+        const keywords = Array.isArray(p.keywords) ? p.keywords : [];
+        const docText = `${p.name || p.title || ''} ${p.category || ''} ${p.conditions || ''} ${p.exceptions || ''} ${p.resolution || ''} ${keywords.join(' ')} ${p.mainText || p.rawText || p.description || ''}`;
+        index.addDocument(idx, docText, p); // IDs may repeat across documents.
       });
       index.buildIndex();
-      tfidfResults = index.query(fullText, policies.length);
+      tfidfResults = index.query(query, policies.length);
     }
 
     const tfidfMap = new Map();
@@ -233,6 +247,7 @@ const PolicyEngine = (function () {
       mlResult = LocalClassifier.defaultClassifier.predict(fullText);
     }
 
+    const CERTAINTY_THRESHOLD = 7.0;
     const scored = [];
 
     for (let pIdx = 0; pIdx < policies.length; pIdx++) {
@@ -240,7 +255,7 @@ const PolicyEngine = (function () {
       const pid = p.internalReference || p.id || p.policyId || `POLICY_ITEM_${pIdx}`;
       if (!p || !pid) continue;
 
-      const keywords = Array.isArray(p.keywords) ? p.keywords : [];
+      const keywords = [...new Set(Array.isArray(p.keywords) ? p.keywords.map(normalize).filter(Boolean) : [])];
       let coreNegated = false;
       for (const kw of keywords) {
         const normKw = normalize(kw);
@@ -259,7 +274,7 @@ const PolicyEngine = (function () {
       let score = 0;
       const matchedTerms = [];
 
-      const tfidfEntry = tfidfMap.get(pid);
+      const tfidfEntry = tfidfMap.get(pIdx);
       if (tfidfEntry) {
         score += tfidfEntry.similarity * 25.0;
         if (tfidfEntry.matchingTerms) {
@@ -270,10 +285,10 @@ const PolicyEngine = (function () {
       const policyDisplayName = p.name || p.title || '';
       if (policyDisplayName) {
         const normName = normalize(policyDisplayName);
-        if (tSignals.normalizedText.includes(normName)) {
+        if (containsPhrase(tSignals.normalizedText, normName)) {
           score += 20.0;
           matchedTerms.push(policyDisplayName);
-        } else if (dSignals.normalizedText.includes(normName)) {
+        } else if (containsPhrase(dSignals.normalizedText, normName)) {
           score += 10.0;
           matchedTerms.push(policyDisplayName);
         }
@@ -282,23 +297,23 @@ const PolicyEngine = (function () {
       for (const kw of keywords) {
         const normKw = normalize(kw);
         if (!normKw) continue;
-        if (tSignals.normalizedText.includes(normKw)) {
+        if (containsPhrase(tSignals.normalizedText, normKw)) {
           score += 12.0;
           matchedTerms.push(kw);
-        } else if (dSignals.normalizedText.includes(normKw)) {
+        } else if (containsPhrase(dSignals.normalizedText, normKw)) {
           score += 6.0;
           matchedTerms.push(kw);
         }
       }
 
-      const synonyms = Array.isArray(p.synonyms) ? p.synonyms : [];
+      const synonyms = [...new Set(Array.isArray(p.synonyms) ? p.synonyms.map(normalize).filter(w => w && !keywords.includes(w)) : [])];
       for (const syn of synonyms) {
         const normSyn = normalize(syn);
         if (!normSyn) continue;
-        if (tSignals.normalizedText.includes(normSyn)) {
+        if (containsPhrase(tSignals.normalizedText, normSyn)) {
           score += 10.0;
           matchedTerms.push(syn);
-        } else if (dSignals.normalizedText.includes(normSyn)) {
+        } else if (containsPhrase(dSignals.normalizedText, normSyn)) {
           score += 5.0;
           matchedTerms.push(syn);
         }
@@ -327,11 +342,11 @@ const PolicyEngine = (function () {
         });
 
         const excTokens = excNorm.split(' ').filter(w => w.length > 3 && !GENERIC_EXC_WORDS.has(w) && !corePolicyWords.has(w));
-        const hits = excTokens.filter(t => tSignals.normalizedText.includes(t) || dSignals.normalizedText.includes(t));
+        const hits = excTokens.filter(t => tSignals.positiveTokens.has(t) || dSignals.positiveTokens.has(t));
         if (hits.length > 0) {
           exceptionTriggered = true;
           matchedExceptions.push(excText);
-          score += 4.0;
+          // An exception is a review signal, not evidence of relevance.
         }
       }
 
@@ -340,9 +355,14 @@ const PolicyEngine = (function () {
         score += mlProb * 10.0;
       }
 
+      // Never let an intent alone create a match or lift a weak candidate past the threshold.
+      const intentApplied = score >= CERTAINTY_THRESHOLD && intent && intentModel.supports(intent,
+        normalize([policyDisplayName, ...keywords, ...synonyms].join(' ')));
+      if (intentApplied) score += Math.min(6, intent.margin * 4);
       if (score > 0) {
         scored.push({
           policy: p,
+          intentApplied,
           score: Math.round(score * 10) / 10,
           similarityScore: tfidfEntry ? tfidfEntry.similarity : 0,
           mlProbability: (mlResult && mlResult.isTrained && mlResult.probabilities) ? (mlResult.probabilities[pid] || 0) : null,
@@ -364,7 +384,6 @@ const PolicyEngine = (function () {
       };
     }
 
-    const CERTAINTY_THRESHOLD = 7.0;
     if (scored.length === 0 || scored[0].score < CERTAINTY_THRESHOLD) {
       return {
         matched: false,
@@ -420,8 +439,8 @@ const PolicyEngine = (function () {
     const policyNameDisplay = top.policy.title || top.policy.name || (hasExplicitId ? `Policy ${top.policy.policyId || top.policy.id}` : 'Policy Clause');
     const uniqueTerms = top.matchedTerms.slice(0, 5);
     const whyApplies = uniqueTerms.length > 0
-      ? `Ticket matches policy criteria for "${policyNameDisplay}" via verified signals: ${uniqueTerms.join(', ')}.`
-      : `Ticket problem statement matches requirements defined in "${policyNameDisplay}".`;
+      ? `Terms shared with "${policyNameDisplay}" include ${uniqueTerms.join(', ')}.`
+      : `Review the conditions of "${policyNameDisplay}" against the ticket.`;
 
     let evidence = top.policy.conditions || top.policy.mainText || top.policy.rawText || '';
     if (hasExplicitResolution && (top.policy.resolution || top.policy.approvedSolution) && !evidence.includes(top.policy.resolution || top.policy.approvedSolution)) {
@@ -488,7 +507,8 @@ const PolicyEngine = (function () {
       similarityScore: top.similarityScore,
       mlProbability: top.mlProbability,
       isMlTrained: Boolean(mlResult && mlResult.isTrained),
-      retrievalMethod: 'TF-IDF Vector Space Model (Cosine Similarity)',
+      supportIntent: top.intentApplied ? { label: intent.label, algorithm: intent.algorithm } : null,
+      retrievalMethod: top.intentApplied ? 'TF-IDF + support intent ranking' : 'TF-IDF Vector Space Model (Cosine Similarity)',
       missingInformation: missingInfoGaps,
       evaluatedConditions,
       evaluatedExceptions,

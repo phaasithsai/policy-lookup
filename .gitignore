@@ -34,3 +34,7 @@ scratch/
 .vercel
 dist/
 build/
+
+web/.next/
+web/out/
+ml/vendor/

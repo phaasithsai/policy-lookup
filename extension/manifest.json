@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Policy",
+  "name": "Policy Lookup",
   "version": "1.0.0",
   "description": "Identifies relevant support policies for tickets on active web pages.",
   "icons": {
@@ -10,7 +10,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Policy",
+    "default_title": "Policy Lookup",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

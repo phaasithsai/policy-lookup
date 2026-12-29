@@ -94,7 +94,7 @@ const DocumentParser = (function () {
     }
 
     // Conditions / Scope / Symptoms / Criteria
-    if (/^(conditions?|scope|problem|problem\s*description|symptom|symptoms|issue|applies\s*when|applies\s*to|applicability|trigger|criteria|eligibility|requirements?|standard|description|rule\s*details?|details?|prerequisites|clause|clauses|rule|rules|provision)$/i.test(norm)) {
+    if (/^(conditions?|question|scope|problem|problem\s*description|symptom|symptoms|issue|applies\s*when|applies\s*to|applicability|trigger|criteria|eligibility|requirements?|standard|description|rule\s*details?|details?|prerequisites|clause|clauses|rule|rules|provision)$/i.test(norm)) {
       return 'conditions';
     }
 
@@ -104,7 +104,7 @@ const DocumentParser = (function () {
     }
 
     // Resolution / Action / Procedure / Remedy
-    if (/^(resolution|solution|approved\s*solution|action|procedure|instructions?|steps?|fix|remedy|compliance\s*action|outcome|operational\s*action|action\s*to\s*take|payout|guidance|sop|remediation|troubleshooting)$/i.test(norm)) {
+    if (/^(resolution|response|answer|approved\s*response|solution|approved\s*solution|action|procedure|instructions?|steps?|fix|remedy|compliance\s*action|outcome|operational\s*action|action\s*to\s*take|payout|guidance|sop|remediation|troubleshooting)$/i.test(norm)) {
       return 'resolution';
     }
 
@@ -149,7 +149,7 @@ const DocumentParser = (function () {
     const headerMap = {};
     headers.forEach((h, idx) => {
       const field = mapHeader(h);
-      if (field && headerMap[field] === undefined) {
+      if (field && (headerMap[field] === undefined || /^conditions?$/i.test(h.trim()))) {
         headerMap[field] = idx;
       }
     });
@@ -176,7 +176,7 @@ const DocumentParser = (function () {
       const explicitCategory = (headerMap.category !== undefined && row[headerMap.category]) ? cleanText(row[headerMap.category]) : null;
       const explicitConditions = (headerMap.conditions !== undefined && row[headerMap.conditions]) ? cleanText(row[headerMap.conditions]) : null;
       const explicitExceptions = (headerMap.exceptions !== undefined && row[headerMap.exceptions]) ? cleanText(row[headerMap.exceptions]) : null;
-      const explicitResolution = (headerMap.resolution !== undefined && row[headerMap.resolution]) ? cleanText(row[headerMap.resolution]) : null;
+      const explicitResolution = (headerMap.resolution !== undefined && row[headerMap.resolution]) ? row[headerMap.resolution].trim() : null;
 
       let keywords = [];
       if (headerMap.keywords !== undefined && row[headerMap.keywords]) {
@@ -421,7 +421,7 @@ const DocumentParser = (function () {
         const headerMap = {};
         headers.forEach((h, idx) => {
           const field = mapHeader(h);
-          if (field && headerMap[field] === undefined) headerMap[field] = idx;
+          if (field && (headerMap[field] === undefined || /^conditions?$/i.test(h.trim()))) headerMap[field] = idx;
         });
 
         for (let r = 1; r < trNodes.length; r++) {
@@ -665,7 +665,7 @@ const DocumentParser = (function () {
       const headerMap = {};
       headers.forEach((h, idx) => {
         const field = mapHeader(h);
-        if (field && headerMap[field] === undefined) headerMap[field] = idx;
+        if (field && (headerMap[field] === undefined || /^conditions?$/i.test(h.trim()))) headerMap[field] = idx;
       });
 
       for (let r = 1; r < tableRows.length; r++) {
@@ -686,7 +686,7 @@ const DocumentParser = (function () {
         const explicitCategory = (headerMap.category !== undefined && row[headerMap.category]) ? cleanText(row[headerMap.category]) : null;
         const explicitConditions = (headerMap.conditions !== undefined && row[headerMap.conditions]) ? cleanText(row[headerMap.conditions]) : null;
         const explicitExceptions = (headerMap.exceptions !== undefined && row[headerMap.exceptions]) ? cleanText(row[headerMap.exceptions]) : null;
-        const explicitResolution = (headerMap.resolution !== undefined && row[headerMap.resolution]) ? cleanText(row[headerMap.resolution]) : null;
+        const explicitResolution = (headerMap.resolution !== undefined && row[headerMap.resolution]) ? row[headerMap.resolution].trim() : null;
 
         let keywords = [];
         if (headerMap.keywords !== undefined && row[headerMap.keywords]) {

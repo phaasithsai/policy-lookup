@@ -1,0 +1,37 @@
+﻿query,expected_id,actual_id,status,passed,provenance
+The pizza should have been here ages ago and is now very late,ORD-101,ORD-101,review,True,Synthetic Policy Lookup case
+One bottle was omitted from my delivery,ORD-102,ORD-102,review,True,Synthetic Policy Lookup case
+I received a crushed box with broken contents,ORD-103,ORD-103,review,True,Synthetic Policy Lookup case
+Can you void this purchase before dispatch?,ORD-104,ORD-104,review,True,Synthetic Policy Lookup case
+The store deducted the amount from my card two times,ORD-105,ORD-105,review,True,Synthetic Policy Lookup case
+Can you check the progress of my pending reimbursement?,ORD-106,ORD-106,review,True,Synthetic Policy Lookup case
+There is nothing here despite the parcel being marked delivered,ORD-107,ORD-107,review,True,Synthetic Policy Lookup case
+Can I have a receipt for my last transaction?,ORD-108,ORD-108,review,True,Synthetic Policy Lookup case
+My forgotten password needs resetting,ACC-201,ACC-201,review,True,Synthetic Policy Lookup case
+The system locked me out after multiple tries,ACC-202,ACC-202,review,True,Synthetic Policy Lookup case
+The one time verification number has not arrived,ACC-203,ACC-203,review,True,Synthetic Policy Lookup case
+My login history mentions a device I have never used,ACC-204,ACC-204,review,True,Synthetic Policy Lookup case
+Please erase my personal account permanently,ACC-205,ACC-205,review,True,Synthetic Policy Lookup case
+The corporate remote tunnel stopped working this morning,IT-301,IT-301,review,True,Synthetic Policy Lookup case
+My document is stuck in the printer queue,IT-302,IT-302,review,True,Synthetic Policy Lookup case
+The recipients never get my mail and it bounces back,IT-303,IT-303,review,True,Synthetic Policy Lookup case
+Who can help install a graphics program on this PC?,IT-304,IT-304,review,True,Synthetic Policy Lookup case
+How can I get back a file I deleted in error?,IT-305,IT-305,review,True,Synthetic Policy Lookup case
+Bluetooth headphones drop their connection,,,none,True,Synthetic Policy Lookup case
+My webcam is not working in video calls,,,none,True,Synthetic Policy Lookup case
+This laptop is overheating,,,none,True,Synthetic Policy Lookup case
+The phone screen went dark,,,none,True,Synthetic Policy Lookup case
+Can you change the company name on an invoice?,,,none,True,Synthetic Policy Lookup case
+Where can I update my payment details?,,,none,True,Synthetic Policy Lookup case
+I was charged the wrong amount,,,none,True,Synthetic Policy Lookup case
+I want to add another item to a purchase,,,none,True,Synthetic Policy Lookup case
+Is the order on the way?,,,none,True,Synthetic Policy Lookup case
+Can I upgrade to express shipping?,,,none,True,Synthetic Policy Lookup case
+My promo code has expired,,,none,True,Synthetic Policy Lookup case
+Can I add another user to my account?,,,none,True,Synthetic Policy Lookup case
+I want to reset my router,,,none,True,Synthetic Policy Lookup case
+I need to change the billing address,,,none,True,Synthetic Policy Lookup case
+How do I place an order online?,,,none,True,Synthetic Policy Lookup case
+Please do not delete my account,,,none,True,Synthetic Policy Lookup case
+Can you recommend a restaurant?,,,none,True,Synthetic Policy Lookup case
+I want to speak with a supervisor,,,none,True,Synthetic Policy Lookup case

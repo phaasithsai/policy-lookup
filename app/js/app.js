@@ -1775,42 +1775,7 @@
     if (analyzeSpinner) analyzeSpinner.style.display = 'block';
 
     setTimeout(async () => {
-      let result = PolicyEngine.matchTicket(ticket, activePoliciesList);
-
-      // Optional Python ML scikit-learn cross-validation if served over HTTP
-      if (window.location.protocol.startsWith('http') && result.matched) {
-        try {
-          const apiRes = await fetch('/api/ml-classify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ticket, policies: activePoliciesList })
-          });
-          if (apiRes.ok) {
-            const mlData = await apiRes.json();
-            if (mlData && mlData.success && result.topMatch) {
-              if (mlData.engine) {
-                result.engineUsed = mlData.engine;
-              }
-              if (mlData.similarityScore !== undefined) {
-                result.similarityScore = mlData.similarityScore;
-              } else if (mlData.topMatch && mlData.topMatch.similarity !== undefined) {
-                result.similarityScore = mlData.topMatch.similarity;
-              }
-              if (mlData.topMatch && mlData.topMatch.mlProbability !== undefined && mlData.topMatch.mlProbability !== null) {
-                result.topMatch.mlProbability = mlData.topMatch.mlProbability;
-              } else if (mlData.supervisedClassifier && mlData.supervisedClassifier.isTrained) {
-                const pid = result.topMatch.id || result.topMatch.internalReference;
-                const prob = mlData.supervisedClassifier.probabilities ? mlData.supervisedClassifier.probabilities[pid] : null;
-                if (prob !== undefined) {
-                  result.topMatch.mlProbability = prob;
-                }
-              }
-            }
-          }
-        } catch (e) {
-          // Graceful local fallback
-        }
-      }
+      const result = PolicyEngine.matchTicket(ticket, activePoliciesList);
 
       renderResult(ticket, result);
 
@@ -1836,7 +1801,8 @@
         conditions: result.topMatch ? result.topMatch.conditions : '',
         exceptions: result.topMatch ? result.topMatch.exceptions : '',
         confidence: result.confidence || '',
-        confidenceType: result.topMatch ? 'Deterministic + TF-IDF Retrieval' : '',
+        confidenceType: result.retrievalMethod || '',
+        supportIntent: result.supportIntent || null,
         similarityScore: result.similarityScore || 0,
         evidence: result.topMatch ? result.topMatch.evidence : '',
         fullEvidence: result.topMatch ? result.topMatch.fullEvidence : '',
@@ -2194,7 +2160,7 @@
       <!-- A. Decision -->
       <div class="res-banner ${bannerClass}">
         <span>${statusText}</span>
-        <span style="font-size:12px;font-weight:normal;">Confidence: ${escapeHtml(result.confidence || 'Assessed')} &bull; Local Deterministic Verification</span>
+        <span style="font-size:12px;font-weight:normal;">Confidence: ${escapeHtml(result.confidence || 'Assessed')} &bull; Local policy matching</span>
       </div>
 
       ${analyzedPayloadHtml}
@@ -2224,8 +2190,8 @@
           </div>
           <p style="font-size:13px;color:var(--text-primary);line-height:1.5;">${escapeHtml(top.whyApplies)}</p>
           <div style="margin-top:8px;font-size:11px;color:var(--text-secondary);">
-            Retrieval Method: <strong>TF-IDF Cosine Match (${Math.round((result.similarityScore || 0) * 100)}%)</strong>
-            ${top.mlProbability !== null && top.mlProbability !== undefined ? ` &nbsp;|&nbsp; Supervised ML: <strong>${Math.round(top.mlProbability * 100)}%</strong>` : ' &nbsp;|&nbsp; Supervised ML: <span style="color:var(--text-muted);">Inactive (no labelled ticket training data)</span>'}
+            Text similarity <strong>${Math.round((result.similarityScore || 0) * 100)}%</strong> (TF-IDF)
+            ${result.supportIntent ? `<div class="intent-note">Ranking used <strong>${escapeHtml(result.supportIntent.label.replace(/_/g, ' '))}</strong> &middot; ${escapeHtml(result.supportIntent.algorithm)}<br>Verify the conditions below before acting.</div>` : ''}
           </div>
         </div>
 
@@ -2371,6 +2337,7 @@ ${top.evidence}`;
       matched: hasMatch,
       status: h.status,
       confidence: h.confidence,
+      supportIntent: h.supportIntent,
       similarityScore: h.similarityScore,
       missingInformation: h.missingInformation || [],
       evaluatedConditions: h.evaluatedConditions || [],

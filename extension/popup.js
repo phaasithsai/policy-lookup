@@ -141,7 +141,25 @@
     evaluateTicket(ticket);
   }
 
+  let captured = '';
+  document.getElementById('open-lookup').addEventListener('click', async () => {
+    const manual = [manualTitle?.value, manualDesc?.value].filter(Boolean).join('\n');
+    let text = manual || captured;
+    if (!text) {
+      try {
+        const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
+        const [selection] = await chrome.scripting.executeScript({
+          target: {tabId: tab.id}, func: () => window.getSelection().toString()
+        });
+        text = selection.result;
+      } catch { /* Restricted pages can still open an empty desk. */ }
+    }
+    if (text.length > 12000) return alert('Select a shorter ticket (12,000 characters maximum).');
+    chrome.tabs.create({url: 'http://localhost:3000/#ticket=' + encodeURIComponent(text)});
+  });
+
   async function evaluateTicket(ticket) {
+    captured = [ticket.title, ticket.description].filter(Boolean).join('\n');
     if (ticketContextBar) {
       ticketContextBar.classList.remove('hidden');
       if (displayTicketId) displayTicketId.textContent = ticket.id || 'TICKET';

@@ -135,6 +135,7 @@ const StorageManager = (function () {
       exceptions: entry.exceptions || '',
       confidence: entry.confidence || 'Low',
       confidenceType: entry.confidenceType || '',
+      supportIntent: entry.supportIntent || null,
       similarityScore: entry.similarityScore || 0,
       evidence: entry.evidence || '',
       fullEvidence: entry.fullEvidence || entry.evidence || '',
