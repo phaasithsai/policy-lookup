@@ -6,17 +6,29 @@ import zipfile
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
+from threading import RLock
+from functools import wraps
+
+# MuPDF calls (including OCR inside a PDF) must not race within a process.
+_mupdf = RLock()
+
+def serialized(fn):
+    @wraps(fn)
+    def wrapped(*args, **kwargs):
+        with _mupdf:
+            return fn(*args, **kwargs)
+    return wrapped
+
 
 MAX_BYTES = 10 * 1024 * 1024
 MAX_TEXT = 12000
 
 
+@serialized
 def ocr(image):
     import subprocess
     from PIL import ImageOps
     binary = shutil.which("tesseract") or r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-    if not Path(binary).is_file():
-        raise ValueError("OCR is unavailable. Use a document with selectable text.")
     if image.width * image.height > 24000000:
         raise ValueError("Crop the image to the relevant case first.")
     frame = ImageOps.exif_transpose(image).convert("RGBA")
@@ -26,6 +38,16 @@ def ocr(image):
     background.thumbnail((3000, 3000))
     if background.width < 1100 and background.height < 1500:
         background = background.resize((background.width*2, background.height*2))
+    # Use exactly the same OCR engine and English data in both environments.
+    # Native Tesseract remains a fallback for custom local installations.
+    language = Path(__file__).with_name('tessdata')
+    if (language / 'eng.traineddata').is_file() or not Path(binary).is_file():
+        import pymupdf
+        pix = pymupdf.Pixmap(pymupdf.csRGB, background.width, background.height,
+                             background.tobytes(), False)
+        encoded = pix.pdfocr_tobytes(language="eng", tessdata=str(language))
+        with pymupdf.open(stream=encoded, filetype="pdf") as scan:
+            return scan[0].get_text(sort=True)
     stream = io.BytesIO()
     background.save(stream, format="PNG")
     # Pipes avoid writing screenshots and recognized text into temporary files.
@@ -35,6 +57,7 @@ def ocr(image):
     return result.stdout.decode("utf-8")
 
 
+@serialized
 def pdf_text(data):
     import pymupdf
     from PIL import Image

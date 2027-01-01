@@ -1,0 +1,68 @@
+Policy Lookup | Models and training datasets
+
+Backend
+Python 3.12 and Flask. ml/desk.py runs local lookup and api/policy.py exposes
+the same service on Vercel. The compact runtime uses exported coefficients.
+The project uses scikit-learn for training. It does not use a generative model.
+Uploaded policies supply the response text and are not used to train the models.
+
+Model 1 | LinearSVC (linear support vector machine, C=1)
+Task: classify 27 support intents as hints for the policy matcher.
+Dataset: Bitext Customer Support LLM Chatbot Training Dataset, English.
+Source: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset
+Pinned revision: 430d1a89bd93bd1fa23c16f29dd53e73f0087443
+License: CDLA-Sharing-1.0. See sources.txt for attribution and changes.
+Original: public/source/bitext.csv, 26,872 rows. Only instructions and intent labels were used.
+Fit: public/training/fit.csv, 18,856. Validation: public/validation/validation.csv, 3,989.
+The TF-IDF vocabulary was fitted on the fit split. The winning classifier was
+refitted on 22,845 fit and validation examples. Test: public/testing/held_out.csv, 4,027.
+MultinomialNB and LogisticRegression were comparison candidates for this task.
+Trainer: ml/train_intent.py. Export: app/js/intent-weights.js, also read by Python.
+ml/intent_terms.json is vocabulary derived only from the 18,856 fit instructions.
+
+Model 2 | LinearSVC (topic classifier, C=1)
+Task: identify one of 18 sample topics or the other class.
+Dataset: ml/topics.txt, 304 entries including the topic names across 19 labels.
+The entries are project-authored phrases. They are not customer uploads.
+Features: word unigrams and bigrams plus character 3-5 grams with TF-IDF.
+Trainer: ml/fit_ranking.py. Export: ml/rank_weights.json.
+
+Model 3 | LogisticRegression (rejection gate, C=4, balanced class weights)
+Task: decide whether a proposed topic has enough evidence to suggest it.
+Dataset: four-fold out-of-fold classifier predictions on the same 304 entries
+in ml/topics.txt. Each example was scored by a model fitted on the other folds.
+Inputs include the winning score, margin, nearest-example similarities and
+the other-class score. Trainer and export are shared with Model 2.
+
+Models 4 and 5 | LogisticRegression (C=6) and MLPClassifier
+Task: recover additional matches after the initial route abstains.
+The neural network has two hidden layers of 64 and 32 units, ReLU activation,
+Adam optimizer, batch size 128, seed 731 and 40 completed epochs.
+Dataset: public/training/router.csv, 5,690 unique normalized examples.
+    887 modified Bitext training instructions with mapped labels
+    427 project seeds from ml/topics.txt and ml/router_samples.txt
+    384 synthetic object templates
+  2,433 synthetic context variations
+  1,559 synthetic spelling variations
+Validation: public/validation/router.csv, 54 handwritten cases.
+Trainer: ml/train_router.py. Export: ml/router.json, including both models.
+A LinearSVC with C=2 was also evaluated but not selected for this fallback.
+Both selected models must agree. The neural score must reach 0.90 and the
+linear score margin must reach 0.65. Additional evidence checks apply.
+On validation, logistic regression and the candidate SVM each scored 47/54.
+The MLP scored 45/54. These numbers measure the individual classifiers.
+
+Other components
+TfidfVectorizer and cosine similarity rank documents in the active library.
+The index is computed from supplied policies for retrieval. There is no
+separate downloaded training dataset for this index. The Python rule modules
+ml/normalization.py, ml/evidence.py and ml/library_rank.py are not trained models.
+English OCR uses the pre-trained Tesseract eng.traineddata supplied by
+tesseract-ocr/tessdata_fast via PyMuPDF. Its training corpus was not independently
+verified. It was not trained by this project. See ml/tessdata/SOURCE.txt and LICENSE.
+
+Evaluation scope
+The 12 fictional policy libraries in public/testing/libraries are evaluation
+materials. They are not the training dataset for the MLP. The 125/126 first-run
+result was measured on a synthetic set with three libraries. It measures the
+full lookup pipeline. See accuracy.txt and failure_analysis.txt for limitations.

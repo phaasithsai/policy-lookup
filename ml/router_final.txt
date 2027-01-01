@@ -1,0 +1,19 @@
+ORD-101|Dinner delivery is over forty minutes late|My shipment has been delayed yet again
+ORD-102|I opened the package and the charger wasn't included|You packed just two of my three sandwiches|The driver forgot one bag of groceries|One product never got here with the rest|My side order was left out of the bag|A part is missing from my purchase
+ORD-103|I received a cracked bowl in my order|The screen came smashed to bits
+ORD-104|How can I cancel a purchase I just placed|Please stop my order going through
+ORD-105|Why was my debit card charged twice at checkout|There is a duplicate payment on my statement
+ORD-106|Has the refund for my returned parcel been processed yet|Still awaiting the money back from my return
+ORD-107|All tracking shows delivered but my parcel is nowhere to be found|Nobody delivered my order and it says complete
+ORD-108|Need my invoice as a PDF for finance|Please send me another copy of the receipt
+ACC-201|I have forgotten the password to this site|How can I reset an expired password
+ACC-202|The system locked me out after three login attempts|My sign in is blocked after several tries
+ACC-203|I can't see the OTP in my inbox|The verification text never showed up here
+ACC-204|I'm seeing logins from an unfamiliar device|Someone else has logged into my profile
+ACC-205|I wish to permanently deactivate my account|I'd like this account erased completely
+IT-301|Company VPN suddenly stopped connecting|VPN disconnected while I was working from home
+IT-302|My network printer says offline again|Jobs are piling up in the print queue
+IT-303|My email to the client keeps bouncing|Nothing leaves my outbox when I send email
+IT-304|Can you install a new program on this computer|I need help installing a design application
+IT-305|I removed my folder unintentionally can you recover it|Restore an accidentally deleted budget file
+other|Can I change the flavour of an item I ordered|Will I be charged a cancellation fee|My package arrived safely today|My login works fine now|Do you have vegan options|How do I get a discount for students|My mouse is not responding|The payment was declined by the bank|My printer is low on toner|I misplaced my phone at work|My delivery instructions need updating|What is the cheapest plan

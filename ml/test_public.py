@@ -36,6 +36,20 @@ class PublicSite(unittest.TestCase):
         self.assertEqual(self.client.get('/storage.js', base_url=ORIGIN).status_code, 404)
         self.assertEqual(self.client.post('/api/case', base_url=ORIGIN, headers={'Origin':'https://other.example.org'}).status_code,403)
 
+    def test_compressed_requests(self):
+        import gzip,json
+        headers={'X-Policy-Compression':'gzip','X-Case-Type':'txt'}
+        def post(data):
+            return self.client.post('/api/case',base_url=ORIGIN,data=data,headers=headers,
+                                    content_type='application/octet-stream')
+        self.assertEqual(post(gzip.compress(b'case example')).json['text'],'case example')
+        self.assertEqual(post(b'bad gzip').status_code,400)
+        self.assertEqual(post(gzip.compress(b'a'*11000000)).status_code,413)
+        payload=json.dumps(dict(text='i did not get my item',policies=self.rows)).encode()
+        res=self.client.post('/api/lookup',base_url=ORIGIN,data=gzip.compress(payload),
+                             headers=headers,content_type='application/json')
+        self.assertEqual(res.json['results'][0]['id'],'ORD-102')
+
     def test_api(self):
         res=self.client.post('/api/case',base_url=ORIGIN,content_type='application/octet-stream',
                              data=b'I lost my passcode',headers={'X-Case-Type':'txt','Origin':ORIGIN})

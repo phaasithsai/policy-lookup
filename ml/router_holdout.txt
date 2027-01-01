@@ -1,0 +1,19 @@
+ORD-101|The courier is 90 minutes behind schedule|How much longer for my pizza it was due at noon|Delivery ETA has been pushed back three times
+ORD-102|The parcel turned up but one of the products didn't|I paid for six cans and they packed five|They skipped the dip in my takeaway bag|You forgot to send my adapter with the phone|My itm never showed up|The box contained only the manual and no device|Didn't get a single item I purchased|The order came a piece short
+ORD-103|My mugs were shattered when I opened the box|The item has a huge dent on arrival|Unpacked my purchase and found it broken
+ORD-104|Could you cancel the order I entered this morning|Stop that shipment before it leaves your warehouse|I wish to void my recent purchase
+ORD-105|My card statement lists the same debit twice|The checkout took my money two times|I see a second charge for the same order
+ORD-106|You approved the refund last week but my balance hasn't changed|Still no sign of my reimbursement|When will the returned money show in my bank
+ORD-107|Carrier marked the parcel delivered but there is nothing outside|I received no shipment whatsoever|My entire order never made it to me|The package went missing en route
+ORD-108|I need a copy of the invoice for accounting|Can I print a receipt for last month|Please forward the tax bill to me
+ACC-201|I've drawn a blank on my password|Can't recall my sign in passphrase|Send a link to reset the password please
+ACC-202|My login was blocked after repeated bad guesses|The account is locked after too many retries|I entered my password wrong too often and got locked out
+ACC-203|The 2FA message hasn't come through|There's no verification SMS on my phone|Send the one time code again
+ACC-204|That sign in from another country wasn't me|An unknown device is accessing my account|My profile has been hacked overnight
+ACC-205|I'd like to delete my entire user profile|Please shut down my account permanently|Erase my account from your system
+IT-301|My office VPN cuts out every few minutes|I can't connect via the virtual private network|VPN tunnel won't establish from home
+IT-302|Everything I print sits in the queue forever|The office printer shows disconnected|The printer won't respond to any jobs
+IT-303|All messages I send by email are bouncing back|My outgoing mail just sits in the outbox|An email to my colleague came back undeliverable
+IT-304|Please install a PDF reader on my computer|Need approval for installing a work application|Can IT put new software on my laptop
+IT-305|I deleted a folder by accident can it be restored|Help me get a deleted report file back|Can you retrieve the document I mistakenly erased
+other|My loyalty points didn't appear|How do I order a replacement cable|The delivery was on time and nothing is missing|Can you cancel my dentist appointment|My printer needs more paper|I forgot the router password again|You sent blue instead of green|I need to edit my tax number on the invoice|I did not get my discount voucher|What is the weather tomorrow in Boston|Can I pay using a gift card|My bank transfer is late|What are your weekend hours|I want to uninstall this software|I need an estimate for shipping overseas|Please change the delivery address on my order|Do not delete my account|What is the return window for shoes|How do I order lunch|I got all my items thanks

@@ -1,0 +1,1 @@
+English Tesseract language data from https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774, unchanged. Apache License 2.0. SHA-256 7D4322BD2A7749724879683FC3912CB542F19906C83BCC1A52132556427170B2

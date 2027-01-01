@@ -47,3 +47,6 @@ ml/vendor/
 .coverage
 coverage/
 .env.*.local
+
+# Local design previews
+/previews/

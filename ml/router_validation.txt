@@ -1,0 +1,19 @@
+ORD-101|delivery is running an hour behind|the food is way past its ETA
+ORD-102|ordered four products and got just three|they forgot to put in the sauce|my bag has fewer items than I paid for|no headphones inside the carton
+ORD-103|the vase arrived in pieces|got a dented item
+ORD-104|please halt my order before dispatch|stop the purchase now
+ORD-105|my statement shows two identical charges|they billed my card twice
+ORD-106|where did that reimbursement go|my refund is taking ages
+ORD-107|parcel says delivered but my doorstep is empty|have not seen the package at all
+ORD-108|can you email a duplicate invoice|receipt for my expense report please
+ACC-201|lost the password for this account|how do I recover my password again
+ACC-202|blocked after typing the wrong password repeatedly|login locked after five tries
+ACC-203|still waiting on the login sms|I need another OTP sent
+ACC-204|somebody signed into my profile overnight|weird login activity
+ACC-205|I need this profile gone permanently|can you erase my whole account
+IT-301|the vpn drops every minute|work vpn connection times out
+IT-302|printer not connected to my workstation|print queue frozen again
+IT-303|outbound email bounced back to me|mail stuck in outbox again
+IT-304|need to install a spreadsheet program|can I have a new app installed
+IT-305|undo accidental removal of a folder|file vanished after I pressed delete
+other|company phone number|where can I buy this product|how do I change my delivery slot|what is my wifi password|voucher code missing|replace printer cartridge|package delivered to me in full|are there any open positions|is shipping included|the package was the wrong colour|refund to a different card|invoice has a typo|reorder last purchase|remove an app|I am not missing anything|are you hiring

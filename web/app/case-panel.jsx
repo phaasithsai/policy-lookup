@@ -2,11 +2,11 @@
 import {useRef,useState,useEffect} from "react";
 import {UploadCloud,PenLine,FileText,Check,Copy,X,Search,ChevronDown,ArrowRight,LoaderCircle,ShieldCheck} from "lucide-react";
 
-const vercelBuild = process.env.NEXT_PUBLIC_POLICY_VERCEL === "1";
-const maxMB = vercelBuild ? 4 : 10;
+import {sendCase} from "./transport";
+const maxMB=10;
 
 function FileArt(){
-  return <img src="/upload.svg" alt="" width="166" height="103" draggable={false}/>;
+  return <UploadCloud aria-hidden="true"/>;
 }
 
 export function CasePanel({query,setQuery,reset,lookup,busy,setBusy,ready,policies,go,notify,answer,file,setFile}){
@@ -14,10 +14,10 @@ export function CasePanel({query,setQuery,reset,lookup,busy,setBusy,ready,polici
   const [drag,setDrag]=useState(false);
 
   const [reading,setReading]=useState(false);
-  const [editing,edit]=useState(false);
+  const [editing,edit]=useState(!!file&&!answer);
   const [dirty,setDirty]=useState(false);
   function pasteCase(e){
-    if(e.target.tagName==="TEXTAREA"||disabled||!hasLibrary||file)return;
+    if(e.target.matches("textarea,input,[contenteditable=true]")||disabled||!hasLibrary||file)return;
     const text=e.clipboardData.getData("text/plain");
     if(!text)return;
     e.preventDefault();
@@ -41,9 +41,7 @@ export function CasePanel({query,setQuery,reset,lookup,busy,setBusy,ready,polici
     clear();setBusy(true);setReading(true);
     try{
       const ext=item.name.split(".").pop().toLowerCase();
-      const res=await fetch("/api/case",{method:"POST",body:item,headers:{"Content-Type":"application/octet-stream","X-Case-Type":/^[a-z0-9]{1,10}$/.test(ext)?ext:"txt"}});
-      const data=await res.json();
-      if(!res.ok)throw Error(data.error||"Could not read this case.");
+      const data=await sendCase(item,/^[a-z0-9]{1,10}$/.test(ext)?ext:"txt");
       setFile({name:item.name,ocr:data.ocr});setQuery(data.text);edit(window.innerWidth>=900);
       setReading(false);
       if(hasLibrary)await lookup(data.text);
@@ -87,7 +85,7 @@ export function CasePanel({query,setQuery,reset,lookup,busy,setBusy,ready,polici
         <button type="button" className={"dropzone "+(drag?"dragging":"")} disabled={disabled} onClick={()=>input.current.click()}>
           <FileArt/>
           <span className="drop-title">{drag?"Drop to find a policy":"Drop a case file here"}</span>
-          <span className="formats">PDF, Word, {vercelBuild ? "" : "screenshots, "}email, spreadsheets or text · {maxMB} MB max</span>
+          <span className="formats">PDF, Word, screenshots, email, spreadsheets or text · {maxMB} MB max</span>
           <span className="btn primary"><UploadCloud size={19}/>Upload case</span>
         </button>
 

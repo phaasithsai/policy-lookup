@@ -5,7 +5,7 @@
   "outputDirectory": "web/out",
   "functions": {
     "api/policy.py": {
-      "excludeFiles": "{node_modules/**,web/**,public/**,fixtures/**,tests/**,ml/vendor/**,ml/test_*.py,app/lib/**}"
+      "excludeFiles": "{node_modules/**,web/**,public/**,fixtures/**,tests/**,ml/vendor/**,ml/test_*.py,ml/README.md,ml/metrics.json,app/lib/**,app/js/document-parser.js,scripts/**}"
     }
   },
   "rewrites": [

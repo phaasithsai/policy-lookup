@@ -6,6 +6,8 @@
 !ml/intent_terms.json
 !ml/rank_weights.json
 !ml/requirements.txt
+!ml/tessdata/
+!ml/tessdata/**
 !web/
 !web/package*.json
 !web/*.mjs
@@ -21,3 +23,5 @@
 !app/js/intent-weights.js
 !app/lib/
 !app/lib/jszip.min.js
+
+!ml/router.json

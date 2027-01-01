@@ -2,6 +2,10 @@
 const parser = require('../app/js/document-parser');
 const base = 'http://127.0.0.1:3000';
 const cases = [
+  ['i did not get my item','ORD-102'],
+  ['The box contained only the manual and no device','ORD-102'],
+  ['I did not get my tracking number',null,'none'],
+  ['My package arrived safely today',null,'none'],
   ['My delivry is 45 minutes late and in transit','ORD-101'],
   ['Two items are missing from my order','ORD-102'],
   ['The product arrived broken','ORD-103'],

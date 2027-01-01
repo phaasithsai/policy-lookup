@@ -152,6 +152,12 @@ REQUIRED = {
 }
 
 def topic_for(text, aliases, intent=None):
+    from normalization import receipt_topic
+    if re.search(r"\b(?:someone|somebody|a stranger|another person) (?:else )?(?:got into|accessed|broke into) (?:my |the )?(?:profile|account)\b",text):
+        return "unauthorized login"
+    receipt = receipt_topic(text)
+    if receipt:
+        return None if receipt == "exclude" else receipt
     if re.search(r'\b(delivery|package|order|parcel|shipment)\b',text) and re.search(
             r'\b(?:never|did not|didn t|haven t|not) (?:get|got|receive|received|arrived?)\b',text):
         return 'missing delivery'

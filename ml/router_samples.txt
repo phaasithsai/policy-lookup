@@ -1,0 +1,19 @@
+Delayed delivery|past the promised time|driver is running behind|courier taking forever|still waiting after estimated arrival|late by an hour|food taking ages|eta keeps slipping
+Missing items|something absent from the box|part of my purchase never came|missing accessories|forgot to pack my drink|short shipped|incomplete shipment|only half was delivered|one product left behind|forgot my side dish|not all products received|one piece is absent|you sent fewer than ordered|only one instead of two|box came without the cable|empty carton
+Damaged item|product arrived bent|goods destroyed in shipping|box was crushed|merchandise is faulty|came with a dent|screen shattered|parcel arrived leaking
+Order cancellation|prevent dispatch of this purchase|cancel before shipping|stop this order going out|ordered by mistake cancel it|call off shipment
+Duplicate payment|same amount taken twice|double deduction|card billed a second time|charged me two times|two identical transactions|paid twice for one purchase
+Refund tracking|refund still outstanding|money not back in my bank|refund has not landed|waiting for credit from return|reimbursement overdue|money still not returned
+Missing delivery|courier says delivered but I have nothing|whole shipment gone|nothing at my door|parcel disappeared|no package anywhere|delivery never showed up|order lost in transit|marked as delivered but porch empty
+Invoice download|email my purchase receipt|need billing document|print invoice for expenses|tax receipt copy|please resend the bill
+Password reset|forgot my sign in credentials|need a new password|password recovery link|cant recall passphrase|lost login password
+Account lockout|too many incorrect passwords|locked after several attempts|access suspended after failed logins|account temporarily disabled|unblock my login
+Verification code missing|2fa text never arrived|resend my otp|missing security pin|no login sms|authentication token not received|cannot get verification number
+Unauthorized login|someone using my account|unrecognized sign in alert|strange activity on account|unknown device logged in|my account was stolen|someone got access to my profile
+Account deletion|permanently remove all account data|deactivate profile|wipe my account|terminate my membership account|close my profile for good
+VPN connection failure|vpn keeps dropping|cannot establish tunnel|remote vpn fails to connect|company vpn times out|vpn client disconnecting
+Printer offline|jobs sitting in print queue|printer disconnected|print spooler stuck|nothing coming out of printer|print job pending
+Email delivery failure|outgoing emails rejected|message returned to sender|mail will not leave outbox|email comes back undelivered|bounce back from recipient
+Software installation|need permission to install app|add software to laptop|setup new application|install program for work|software deployment request
+Deleted file recovery|bring back deleted spreadsheet|document removed by mistake|restore from recycle bin|accidentally trashed files|folder erased in error|undo file deletion
+other|missing tracking link|missing confirmation email|order not missing|wrong product sent|missing promo code|wrong size delivered|uninstall app|update software|printer ink low|change invoice address|return unwanted product|change my password requirements|forgot wifi key|late payment|password for wifi|my order is complete|where is the nearest store|order arrived intact|tracking number not received|refund eligibility|I received everything|forgot to order|my coupon never came|cancel newsletter|refund denied|all items accounted for|bank card blocked|install furniture|tracking not updated|invoice amount wrong|wifi keeps disconnecting|wrong address on order|purchase a printer|refund me for this order|update printer driver

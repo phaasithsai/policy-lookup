@@ -42,10 +42,16 @@ def vector(text, kind, idf, stop=None):
 
 def corpus(documents, kind, stop=None):
     df = Counter()
+    totals = Counter()
     for doc in documents:
-        df.update(set(terms(doc, kind, stop)))
+        if kind == "report":
+            counts = Counter(terms(doc,kind,stop))
+            df.update(counts.keys())
+            totals.update(counts)
+        else:
+            df.update(set(terms(doc, kind, stop)))
     if kind == "report" and len(df) > 15000:
-        df = dict(df.most_common(15000))
+        df = {t:df[t] for t in sorted(totals,key=lambda t:(-totals[t],t))[:15000]}
     idf = {t: 1 + math.log((1 + len(documents))/(1 + n)) for t,n in df.items()}
     return idf, (vector(doc,kind,idf,stop) for doc in documents)
 

@@ -9,9 +9,7 @@ Python function, scripts, model data, configs and requirements with the frontend
 Keep Vercel system environment variables enabled. For a custom domain set PUBLIC_ORIGIN
 to its exact HTTPS origin without a trailing path. Test /healthz and a sample lookup
 on the deployment URL. The local evaluation archive under public/ is excluded.
-Case uploads are limited to 4 MB on this target. Scanned pages and screenshots require
-Tesseract, which this function does not bundle. Use selectable text or the Docker target
-for OCR. Large libraries can exceed the platform request or response size limits.
+The file picker accepts up to 10 MB. On Vercel the browser compresses large requests and can reduce supported documents and images. Files that still exceed the 4 MB transfer budget require a smaller export. English OCR uses the bundled language data through PyMuPDF. Large libraries remain subject to host request and response limits.
 
 ### Function size
 
@@ -19,7 +17,7 @@ The root requirements.txt is for Vercel inference only. Keep the pinned packages
 The full training dependencies live in ml/requirements.txt. Do not copy scikit-learn,
 NumPy or SciPy into the serverless runtime. After changing ml/topics.txt or training
 features, run python ml/fit_ranking.py with the full dependencies installed and commit
-the regenerated ml/rank_weights.json. Inference uses this export plus ml/intent_terms.json
+the regenerated ml/rank_weights.json. Inference uses this export plus ml/router.json, ml/intent_terms.json
 and app/js/intent-weights.js. Test in a fresh Python 3.12 environment with only
 requirements.txt installed and POLICY_COMPACT=1 using python -B -m unittest discover -s ml.
 The Vercel adapter sets this flag automatically. Local and Docker runs use the full scikit-learn matcher by default.

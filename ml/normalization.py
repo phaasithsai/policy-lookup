@@ -25,10 +25,81 @@ PHRASES = [
 RULES = [(re.compile(r"\b(?:" + pattern + r")\b"), terms) for pattern, terms in PHRASES]
 
 
+# Keep a missing object tied to the clause that describes it. A mention of
+# the order elsewhere is not enough to imply that the whole shipment is lost.
+NEG = r"(?:did not|didn ?t|have not|haven ?t|has not|hasn ?t|was not|wasn ?t|were not|weren ?t|never|not|no)"
+ITEM = r"(?:items?|itms?|itme|products?|articles?|pieces?|units?|parts?|accessories|accessory|dishes|dish|drinks?|sides?|fries|charger|cables?|sauce|forks?|spoons?|bottles?|sandwich(?:es)?|burgers?)"
+SHIP = r"(?:orders?|packages?|parcels?|delivery|shipments?)"
+VERB = r"(?:get|got|gotten|receiv(?:e|ed)|reciev(?:e|ed)|arriv(?:e|ed)|come|came|show(?:ed)? up|deliver(?:ed)?|included|there|inside|in the (?:bag|box|package))"
+ABSENT = NEG + r" (?:yet |still )?" + VERB
+DETAIL = r"(?:confirmation|tracking (?:number|link)|discount|voucher|coupon|promo|offer code|gift card|order id|tracking id)"
+def receipt_topic(text):
+    if re.search(r"\b(?:nothing (?:is |was )?missing|not missing|no missing items?|no items? (?:are |is )?missing|no longer missing)\b",text):
+        return "exclude"
+    if re.search(r"\b(?:not|no longer) (?:a )?missing\b", text):
+        return "exclude"
+    if re.search(r"\b(?:not about|not reporting|not asking about) (?:a |an )?missing\b", text):
+        return "exclude"
+    if re.search(r"\b(?:got|received) (?:all (?:my |the )?(?:items|products)|everything)\b",text) and not re.search(
+            r"\b(but|except|minus|apart from|without|other than|damaged|broken|charged|late|refund)\b",text):
+        return "exclude"
+    if re.search(r"\b(?:empty (?:parcel|package|box|bag)|(?:got|received|delivered) everything (?:except|apart from|but|minus)|no items? inside)\b",text):
+        return "missing items"
+    if re.search(rf"\b{NEG} (?:my |the |one |a |an )?{ITEM} (?:delivered|included|packed|sent|received)\b",text):
+        return "missing items"
+    if re.search(rf"\b(?:received|got) no {SHIP}\b",text):
+        return "missing delivery"
+    if re.search(r"\b(?:skipped|forgot|left out|omitted)\b",text) and re.search(r"\b(?:bag|takeaway|parcel|groceries|box)\b",text):
+        return "missing items"
+    counts = "zero one two three four five six seven eight nine ten eleven twelve".split()
+    amount = r"(\d{1,4}|" + "|".join(counts) + r")\b"
+    partial = re.search(r"\b(?:paid for|ordered|bought) "+amount+r".{1,55}?\b(?:packed|received|got|delivered|sent|shipped) (?:only |just )?"+amount,text)
+    portion = re.search(r"\b(?:packed|got|received|delivered|sent|shipped) (?:just |only )?"+amount+r" (?:out )?of (?:the |my |our )?"+amount,text)
+    if portion:
+        supplied, ordered = [int(n) if n.isdigit() else counts.index(n) for n in portion.groups()]
+        if supplied < ordered:
+            return "missing items"
+    if partial and not re.search(r"\b(?:hours?|minutes?|days?|weeks?|dollars?|times)\b",text):
+        expected, delivered = [int(n) if n.isdigit() else counts.index(n) for n in partial.groups()]
+        if delivered < expected:
+            return "missing items"
+    context = re.search(r"\b(?:bag|box|package|order|courier|driver|groceries|parcel|shipment|delivery|arrived|brought|delivered|packed)\b", text)
+    if context and re.search(r"\b(?:minus|except for|apart from) (?:the |my |a |one )?\w+",text):
+        return "missing items"
+    for clause in reversed(re.split(r"\b(?:but|however|although|yet i)\b", text)):
+        missing = re.search(rf"\b(?:{ABSENT}|missing|left out|omitted|forgot|without|not all|not the|short of|didn ?t send|didn ?t include|no items? in)\b",clause)
+        if not missing:
+            continue
+        segment = clause[max(0,missing.start()-48):missing.end()+65]
+        if re.search(rf"\b{DETAIL}\b",segment):
+            return "exclude"
+        if re.search(r"\b(?:otp|verification code|one time (?:code|pin|password)|sms code)\b",segment):
+            return "verification code missing"
+        if re.search(rf"\b(?:missing|omitted|left out) (?:a |an |one )?{ITEM}\b",segment):
+            return "missing items"
+        if re.search(r"\b(?:invoice|receipt|bill)\b",segment):
+            return "invoice download"
+        if re.search(r"\b(?:refund|reimbursement|money back)\b",segment) and not re.search(r"\b(?:missing|omitted) (?:an? )?items?\b",segment):
+            return "refund tracking"
+        if re.search(rf"\b(?:{ITEM}|one of|part of|some of)\b",segment) and not re.search(r"\b(?:wrong|different|damaged|broken|incorrect) (?:item|product)\b",segment):
+            return "missing items"
+        if context and re.search(r"\b(?:all of|all my|everything|one of|some of|the rest of|part of|half of)\b",segment):
+            return "missing items"
+        if context and re.search(r"\b(?:arrived|came|delivered|packed|received|shipped|brought|sent)\b",text) and re.search(
+                rf"\b(?:without (?:the |an? |my )?\w+|{NEG} (?:there|inside|included|in the (?:bag|box|package)))\b",clause):
+            return "missing items"
+        if re.search(rf"\b{SHIP}\b",segment) and re.search(rf"\b{ABSENT}\b",segment):
+            return "missing delivery"
+    if re.search(r"\b(?:box|bag|parcel|package) (?:was |is |came |arrived )?(?:completely )?empty\b",text):
+        return "missing items"
+    return None
+
+
 def normalize_query(text):
     folded = unicodedata.normalize("NFKC", text).casefold()
     plain = " ".join(re.findall(r"[^\W_]+", folded))
-    expansions = []
+    topic = receipt_topic(plain)
+    expansions = [topic] if topic and topic != "exclude" else []
     for pattern, terms in RULES:
         for match in pattern.finditer(plain):
             prefix = plain[max(0,match.start()-28):match.start()]

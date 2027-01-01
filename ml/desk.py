@@ -4,6 +4,7 @@ import math
 import re
 from collections import Counter
 from ranking import COMPACT, KNOWN, topic_for
+import evidence, library_rank
 from normalization import normalize_query, clean_case
 
 if COMPACT:
@@ -136,17 +137,71 @@ def match_cleaned(text, policies):
     # Match topics by explicit title, never by the sample policy ID. Unknown
     # titles in mixed libraries retain independent document-based retrieval.
     titles=[norm(r['name']) if p.get('hasExplicitTitle',True) else '' for r,p in zip(rows,policies)]
+    # Recognize common title variants without assuming any policy ID or response.
+    title_aliases = {
+        'missing item': 'missing items', 'item missing': 'missing items',
+        'item not received': 'missing items', 'missing product': 'missing items',
+        'missing items policy': 'missing items', 'missing item policy': 'missing items',
+        'item missing policy': 'missing items', 'missing parcel': 'missing delivery',
+        'order not received': 'missing delivery', 'package not received': 'missing delivery'
+    }
     topic=None
-    if KNOWN.intersection(titles):
-        topic=topic_for(plain,aliases,predict(plain))
+    if KNOWN.intersection(titles) or any(t in title_aliases for t in titles):
+        plain=evidence.focus(normalize_query(evidence.focus_request(text))[0])
+        corrected_case=evidence.credential_typo(plain)
+        if corrected_case!=plain:
+            changes.update({a:b for a,b in zip(plain.split(),corrected_case.split()) if a!=b})
+            plain=corrected_case
+        _,aliases=normalize_query(plain)
+        intent_hint=predict(plain)
+        topic=topic_for(plain,aliases,intent_hint)
         # Retry confident one-edit corrections only after abstention.
         if not topic and changes:
             corrected=' '.join(changes.get(w,w) for w in tokens)
             if set(changes.values()).intersection({'order','purchase','password','invoice','refund'}):
                 topic=topic_for(corrected,aliases,predict(corrected))
+        if not topic:
+            import router
+            from ranking import OUTSIDE, REQUIRED
+            from normalization import receipt_topic
+            # Explicit exclusions take precedence over learned similarity.
+            if (receipt_topic(plain) != "exclude" and intent_hint not in OUTSIDE
+                    and not re.search(r"\b(?:router|wifi|wireless|coupon|voucher|promo|discount|tracking number|gift card|change address|uninstall|incorrect|wrong size|amend|subscription|requirements|fees?|eligibility)\b",plain)):
+                candidate=router.rescue(plain)
+                if candidate and router.supported(candidate,plain,REQUIRED):
+                    topic=candidate
+        if re.search(r"\b(?:arrived safely|delivered safely|works? (?:fine|again|perfectly)|issue resolved|problem solved|all sorted)\b",plain) and not re.search(r"\b(?:but|except|however|without|still|missing|damaged|not|never)\b",plain):
+            topic=None
+        elif re.search(r"\b(?:want|like|need|please|request)\b.*\b(?:profile|account) (?:to be )?(?:erased|deleted|removed|deactivated)\b",plain):
+            topic="account deletion"
+        elif re.search(r"\b(?:uninstall\w*|remove (?:an? |the )?(?:app|software|program)|(?:toner|paper|cartridge|ink)\b.*(?:low|empty)|(?:need\w*|out of|more|low on) (?:more )?(?:toner|paper|ink|cartridges?))\b",plain):
+            topic=None
+        elif re.search(r"\b(?:second|another|extra|duplicate) (?:debit|payment|charge|deduction)\b",plain):
+            topic="duplicate payment"
+        elif re.search(r"\b(?:2fa|otp|verification|two factor)\b",plain) and re.search(r"\b(?:no|not|never|hasn t|didn t|missing|resend)\b",plain):
+            topic="verification code missing"
+        elif re.search(r"\bvpn\b",plain) and re.search(r"\b(?:cuts? out|drops?|unstable|intermittent|disconnect\w*)\b",plain):
+            topic="vpn connection failure"
+        elif re.search(r"\b(?:wrong (?:colour|color|size|product|item)|delivered (?:to me )?in full|not missing|no longer missing)\b",plain):
+            topic=None
+        elif re.search(r"\b(?:invoice|receipt)\b",plain) and re.search(r"\b(?:typo|incorrect|mistake|amend|correct|edit|wrong|change)\b",plain):
+            topic=None
+        elif re.search(r"\bduplicate (?:invoice|receipt)\b",plain):
+            topic="invoice download"
+        elif re.search(r"\b(?:password|login|sign in)\b",plain) and re.search(r"\b(?:blocked|locked|lockout)\b",plain) and "card" not in tokens:
+            topic="account lockout"
+        elif re.search(r"\b(?:somebody|someone|stranger) (?:else )?(?:signed|logged) (?:in|into)\b",plain):
+            topic="unauthorized login"
+        elif re.search(r"\b(?:dent|dented)\b",plain) and re.search(r"\b(?:item|product|arrival|arrived|parcel|delivery)\b",plain):
+            topic="damaged item"
+        topic=evidence.resolve(plain,topic)
+        if evidence.reject(plain,topic):
+            topic=None
     if re.search(r"\b(?:do not|don t|never|not asking to|no need to) (?:want to )?(?:delete|cancel|close|erase|remove|deactivate|terminate|reset)\b",plain):
         topic=None
-    if not useful & vocab and topic not in titles:
+    if topic:
+        titles=[topic if title_aliases.get(t)==topic else t for t in titles]
+    if not useful & vocab and topic not in titles and all(t in KNOWN for t in titles):
         return dict(status='none', results=[], corrections=changes)
     scores = [0.] * len(rows)
     if COMPACT:
@@ -161,20 +216,24 @@ def match_cleaned(text, policies):
             scores = [s + weight * float(v) for s, v in zip(scores, similarity)]
     intent = None if re.search(r"\b(no|not|never|without|don t)\b", query) else predict(query)
     ranked = []
-    for row, score, doc, name in zip(rows, scores, documents,titles):
+    query_terms=set(library_rank.terms(plain))
+    for row, score, doc, name, policy in zip(rows, scores, documents,titles,policies):
+        bonus=0.
         shared = sorted(useful & set(words(doc)))
         if name in KNOWN:
             if name!=topic:
                 continue
-        elif score < .095 or not shared:
-            continue
+        else:
+            bonus=library_rank.evidence(query_terms,doc,policy,changes)
+            if bonus is None or (score<.035 and bonus<.12):
+                continue
         # Require evidence for both action and subject before using the learned intent.
         hints = intent.split('_') if intent else []
         title = words(row['name'])
         supported = len(hints) >= 2 and all(
             any(w.startswith(h[:5]) for w in title) and any(w.startswith(h[:5]) for w in useful)
             for h in hints if h not in STOP)
-        rank = score + (.08 if supported else 0) + (.35 if name==topic else 0)
+        rank = score + bonus + (.08 if supported else 0) + (.35 if name==topic else 0)
         ranked.append((rank, dict(row, similarity=round(score * 100, 1),
                                   shared=shared[:8], intent=intent if supported else None)))
     ranked.sort(key=lambda pair: -pair[0])
@@ -191,20 +250,11 @@ def report(policies):
     documents = [' '.join([r['name'], r['conditions'] or field(p, 'mainText', 'rawText')])
                  for r, p in zip(rows, policies)]
     topics = [[] for _ in rows]
-    if COMPACT:
-        _, matrix = corpus(documents,'report',STOP)
-        for i, row in enumerate(matrix):
-            topics[i] = sorted(row,key=lambda t:(-row[t],t))[:5]
-    else:
-        vectorizer = TfidfVectorizer(stop_words=sorted(STOP), sublinear_tf=True, max_features=15000)
-        try:
-            matrix = vectorizer.fit_transform(documents)
-        except ValueError:
-            matrix = None
-        if matrix is not None:
-            terms = vectorizer.get_feature_names_out()
-            for i, vector in enumerate(matrix):
-                topics[i] = [str(terms[vector.indices[j]]) for j in vector.data.argsort()[::-1][:5]]
+    # One tie-breaking rule at the vocabulary cutoff, including large reports.
+    from lightweight import corpus as report_corpus
+    _, matrix = report_corpus(documents,'report',STOP)
+    for i, row in enumerate(matrix):
+        topics[i] = sorted(row,key=lambda t:(-round(row[t],12),t))[:5]
     for i, (row, p) in enumerate(zip(rows, policies)):
         flags = ['Missing ' + key for key in ('id', 'conditions', 'resolution') if not row[key]]
         if not row['name'] or not p.get('hasExplicitTitle', True):

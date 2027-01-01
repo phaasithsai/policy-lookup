@@ -14,7 +14,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr-e
 WORKDIR /srv
 COPY ml/requirements.txt ml/requirements.txt
 RUN pip install --no-cache-dir -r ml/requirements.txt
-COPY ml/*.py ml/topics.txt ml/intent_terms.json ml/rank_weights.json ml/
+COPY ml/*.py ml/topics.txt ml/intent_terms.json ml/rank_weights.json ml/router.json ml/
+COPY ml/tessdata/ ml/tessdata/
 COPY browser-tools/ browser-tools/
 COPY app/js/document-parser.js app/js/intent-weights.js app/js/
 COPY app/lib/jszip.min.js app/lib/

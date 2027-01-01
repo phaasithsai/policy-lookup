@@ -1,5 +1,7 @@
 """Production WSGI entry for Policy Lookup."""
 import io
+import gzip
+import zlib
 import os
 import json
 from urllib.parse import urlsplit
@@ -78,6 +80,18 @@ def create_app(lookup, report, *, deployment_hosts=None):
         ready = deployment_hosts is not None or (WEB / 'index.html').is_file()
         return jsonify(status='ready' if ready else 'missing frontend'), 200 if ready else 503
 
+    def unpack(limit):
+        data = request.get_data(cache=False)
+        if request.headers.get("X-Policy-Compression") == "gzip":
+            try:
+                with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+                    data = stream.read(limit + 1)
+            except (OSError, EOFError, ValueError, zlib.error):
+                abort(400)
+        if len(data) > limit:
+            abort(413)
+        return data
+
     @app.post('/api/case')
     def upload():
         if request.mimetype != 'application/octet-stream':
@@ -87,7 +101,7 @@ def create_app(lookup, report, *, deployment_hosts=None):
         if not file_slots.acquire(blocking=False):
             abort(429)
         try:
-            data = request.get_data(cache=False)
+            data = unpack(MAX_BYTES)
             ext = request.headers.get('X-Case-Type', '').lower()
             try:
                 return jsonify(read_case(data, ext))
@@ -106,11 +120,21 @@ def create_app(lookup, report, *, deployment_hosts=None):
         if not match_slots.acquire(blocking=False):
             abort(429)
         try:
-            body = request.get_json(cache=False)
+            try:
+                body = json.loads(unpack(12_000_000))
+            except (ValueError, RecursionError):
+                abort(400)
             if not isinstance(body, dict):
                 abort(400)
             policies = body.get('policies')
-            return jsonify(report(policies) if request.path == '/api/report' else lookup(body.get('text'), policies))
+            result = report(policies) if request.path == '/api/report' else lookup(body.get('text'), policies)
+            response = jsonify(result)
+            if response.content_length > 3_900_000 and 'gzip' in request.accept_encodings:
+                compressed = gzip.compress(response.get_data(), compresslevel=3)
+                response.set_data(compressed)
+                response.headers['Content-Encoding'] = 'gzip'
+                response.headers['Vary'] = 'Accept-Encoding'
+            return response
         except ValueError as error:
             return jsonify(error=str(error)[:200]), 400
         finally:
